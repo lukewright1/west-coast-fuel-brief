@@ -64,6 +64,7 @@ footer a,.sub a,td a{color:var(--brand)}
 
 <h2>Brent and WTI crude futures: daily settlements</h2>
 <p class="sub">Front-month settlements entered by hand from CME Group: <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent settlements</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI settlements</a>. On each page pick the trade date from the drop-down under the heading. CME shows only the five most recent trade dates; every day saved here is kept in this browser.</p>
+<p class="sub" id="crsrc"></p>
 <div id="crwarn" class="notice noprint"></div>
 <p class="noprint" style="margin:10px 0 6px"><label for="crmonth">Month </label><select id="crmonth" style="font:inherit;padding:4px 6px"></select> <button id="crcopy" class="ghost">Copy month for Excel</button> <span id="crmsg" class="sub"></span></p>
 <textarea id="crtext" class="noprint" style="display:none;width:100%;height:60px;font:inherit"></textarea>
@@ -166,6 +167,8 @@ function stats(s){
   return{last:L,prev:P,week:W,month:M,lo:Math.min.apply(null,win),hi:Math.max.apply(null,win),n:win.length};
 }
 
+var PRE=null;
+function src(name,route,opts){if(!PRE)return eia(route,opts);var v=PRE[name];return Array.isArray(v)?Promise.resolve(v):Promise.reject(new Error(v&&v.error?v.error:'not in the data file'))}
 var SPOT=[
  {k:'la_gas',g:'Los Angeles',n:'RBOB regular gasoline',id:'EER_EPMRR_PF4_Y05LA_DPG',re:/los angeles.*gasoline/i,m:100},
  {k:'la_dsl',g:'Los Angeles',n:'CARB ultra-low-sulfur diesel',id:'EER_EPD2DC_PF4_Y05LA_DPG',re:/los angeles.*diesel/i,m:100},
@@ -413,18 +416,18 @@ function renderAll(){
 }
 function section(id,cols,msg){var t=$(id);head(t,cols);t.appendChild(el('tr',null,[el('td',{colspan:cols.length,cls:'na',text:msg})]))}
 function load(){
-  var key=$('key').value.trim();if(!key){setStatus('Enter an EIA API key to load current data.',true);return}
-  store('wcfb_key',key);setStatus('Loading from EIA…');
+  var key=$('key').value.trim();if(!PRE){if(!key){setStatus('Enter an EIA API key to load current data.',true);return}
+  store('wcfb_key',key);setStatus('Loading from EIA…')}
   var wk=['Item','Week ending','Latest','Week change','Year ago','Year change'];
-  var pSpot=eia('petroleum/pri/spt',{freq:'daily',days:135}).then(function(r){buildSpot(r);D.snapshot=false});
-  var pUtil=eia('petroleum/pnp/wiup',{freq:'weekly',days:420,facets:{duoarea:['R50']}}).catch(function(){return null});
-  var pStk=Promise.all([eia('petroleum/stoc/wstk',{freq:'weekly',days:420,facets:{duoarea:['R50'],product:['EPM0','EPD0','EPJK','EPC0']}}),pUtil]).then(function(a){renderStocks(a[0],a[1])}).catch(function(e){STK=[];section('stocks',wk,'Could not load: '+e.message)});
-  var pRet=eia('petroleum/pri/gnd',{freq:'weekly',days:420,facets:{duoarea:['Y05LA','Y05SF','Y48SE','SCA','R50','NUS'],product:['EPMR','EPD2D']}}).then(renderRetail).catch(function(e){section('retail',wk,'Could not load: '+e.message)});
+  var pSpot=src('spot','petroleum/pri/spt',{freq:'daily',days:135}).then(function(r){buildSpot(r);D.snapshot=false});
+  var pUtil=src('util','petroleum/pnp/wiup',{freq:'weekly',days:420,facets:{duoarea:['R50']}}).catch(function(){return null});
+  var pStk=Promise.all([src('stocks','petroleum/stoc/wstk',{freq:'weekly',days:420,facets:{duoarea:['R50'],product:['EPM0','EPD0','EPJK','EPC0']}}),pUtil]).then(function(a){renderStocks(a[0],a[1])}).catch(function(e){STK=[];section('stocks',wk,'Could not load: '+e.message)});
+  var pRet=src('retail','petroleum/pri/gnd',{freq:'weekly',days:420,facets:{duoarea:['Y05LA','Y05SF','Y48SE','SCA','R50','NUS'],product:['EPMR','EPD2D']}}).then(renderRetail).catch(function(e){section('retail',wk,'Could not load: '+e.message)});
   var cr={},pCr=Promise.all([['fp1','petroleum/pri/dfp1',{freq:'monthly',days:800}],['fp2','petroleum/pri/dfp2',{freq:'monthly',days:800}],['rac','petroleum/pri/rac2',{freq:'monthly',days:800}],
     ['spt','petroleum/pri/spt',{freq:'monthly',days:800,facets:{series:['RWTC','RBRTE']}}],['prod','petroleum/crd/crpdn',{freq:'monthly',days:800,facets:{duoarea:['SCA']}}],
-    ['imp','petroleum/move/wkly',{freq:'weekly',days:420,facets:{duoarea:['R50-Z00'],product:['EPC0']}}]].map(function(x){return eia(x[1],x[2]).then(function(r){cr[x[0]]=r}).catch(function(e){cr[x[0]]=e})})).then(function(){renderCrude(cr)});
+    ['imp','petroleum/move/wkly',{freq:'weekly',days:420,facets:{duoarea:['R50-Z00'],product:['EPC0']}}]].map(function(x){return src(x[0]==='spt'?'sptm':x[0],x[1],x[2]).then(function(r){cr[x[0]]=r}).catch(function(e){cr[x[0]]=e})})).then(function(){renderCrude(cr)});
   pSpot.then(function(){return Promise.all([pStk,pRet,pCr])}).then(function(){renderAll();setStatus('')})
-   .catch(function(e){renderAll();setStatus('Spot prices did not load: '+e.message+'. Check the API key. If the key is right, open this file from a web address (for example GitHub Pages) and try again.',true)});
+   .catch(function(e){renderAll();setStatus('Spot prices did not load: '+e.message+(PRE?'. The scheduled update did not return them.':'. Check the API key. If the key is right, open this file from a web address (for example GitHub Pages) and try again.'),true)});
 }
 
 $('rptDate').textContent=fd(Date.now()-new Date().getTimezoneOffset()*6e4,true);
@@ -435,8 +438,19 @@ $('key').addEventListener('keydown',function(e){if(e.key==='Enter')load()});
 var wkc=['Item','Week ending','Latest','Week change','Year ago','Year change'];
 section('crude',['Item','Period','Latest','Change','Year ago','Year change'],'Loads with an EIA key');section('stocks',wkc,'Loads with an EIA key');section('retail',wkc,'Loads with an EIA key');
 snapshot();renderAll();
+function getJson(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+getJson('data/settlements.json').then(function(j){
+  var rows=(j.settlements||[]).filter(function(r){return r.date&&isFinite(r.brent)&&isFinite(r.wti)});if(!rows.length)return;
+  var by={};MAN.futlog.forEach(function(r){by[r.date]=r});rows.forEach(function(r){by[r.date]={date:r.date,brent:+r.brent,wti:+r.wti}});
+  MAN.futlog=Object.keys(by).map(function(k){return by[k]});store('wcfb_manual',MAN);
+  $('crsrc').textContent='Loaded automatically from the data file'+(j.updated?', last updated '+fd(pd(j.updated)):'')+'. The entry row is only for filling a day the update missed.';
+  renderCrFut();renderHL();stamp();
+}).catch(function(){});
 var k=store('wcfb_key');
-if(k){$('key').value=k;load()}else setStatus('Showing a fixed snapshot of EIA spot prices from the October 23, 2026 close. Paste a free EIA API key above and press Load to pull current prices, history, inventories and retail prices.');
+getJson('data/eia.json').then(function(j){if(!j.data)throw 0;PRE=j.data;
+  var bar=document.querySelector('.bar');bar.querySelector('label').style.display='none';$('key').style.display='none';$('load').style.display='none';bar.querySelector('a').style.display='none';
+  bar.insertBefore(el('span',{text:'EIA data refreshed automatically'+(j.updated?', last on '+fd(pd(j.updated)):'')+'.'}),bar.firstChild);bar.style.justifyContent='space-between';load();
+}).catch(function(){if(k){$('key').value=k;load()}else setStatus('Showing a fixed snapshot of EIA spot prices from the October 23, 2026 close. Paste a free EIA API key above and press Load to pull current prices, history, inventories and retail prices.')});
 })();
 </script>
 </body>
