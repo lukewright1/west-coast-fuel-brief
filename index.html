@@ -63,48 +63,23 @@ footer a,.sub a,td a{color:var(--brand)}
 <ul class="hl" id="hl"><li class="na">Load data to generate highlights.</li></ul>
 
 <h2>Brent and WTI crude futures: daily settlements</h2>
-<p class="sub">Front-month settlements entered by hand from CME Group: <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent settlements</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI settlements</a>. On each page pick the trade date from the drop-down under the heading. CME shows only the five most recent trade dates; every day saved here is kept in this browser.</p>
+<p class="sub">Front-month settlements from CME Group's <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI</a> settlement pages: the first contract month listed on each trade date.</p>
 <p class="sub" id="crsrc"></p>
-<div id="crwarn" class="notice noprint"></div>
 <p class="noprint" style="margin:10px 0 6px"><label for="crmonth">Month </label><select id="crmonth" style="font:inherit;padding:4px 6px"></select> <button id="crcopy" class="ghost">Copy month for Excel</button> <span id="crmsg" class="sub"></span></p>
 <textarea id="crtext" class="noprint" style="display:none;width:100%;height:60px;font:inherit"></textarea>
 <div class="wrap"><table class="manual" id="crfut"></table></div>
 
 <h2>Spot prices</h2>
-<p class="sub">Daily closing spot prices republished by EIA. These are physical spot prices, not CME futures settlements, and EIA posts them several days late. Products in cts/gal, crude in $/bbl. Low and high are the 30-day range of daily closes, not an intraday trading range.</p>
+<p class="sub">Daily closing spot prices republished by EIA. These are physical spot prices, not CME futures settlements, and EIA posts them about one business day late. Products in cts/gal, crude in $/bbl. Low and high are the 30-day range of daily closes, not an intraday trading range.</p>
 <div class="wrap"><table id="spot"></table></div>
 
 <h2>West Coast differentials</h2>
-<p class="sub">Los Angeles spot minus the reference shown, cts/gal. Spot-to-spot spreads compare different grades and are not a NYMEX basis. The NYMEX rows fill in once you enter settlements below.</p>
+<p class="sub">Los Angeles spot minus the reference shown, cts/gal. These are spot-to-spot spreads between different grades, not a NYMEX basis.</p>
 <div class="wrap"><table id="diff"></table></div>
 
 <h2>Los Angeles spot, last 90 days</h2>
 <div id="chart"></div>
 <div class="legend"><span><i class="sw" style="background:#0e4b43"></i>LA RBOB regular gasoline</span><span><i class="sw" style="background:#c7802a"></i>LA CARB diesel</span><span>cts/gal</span></div>
-
-<div class="grid">
-<div>
-<h2>Refined product futures settlements</h2>
-<p class="sub">Entered by hand. EIA stopped publishing NYMEX futures after April 5, 2024. Copy front-month settlements from <a href="https://www.cmegroup.com/markets/energy.html" target="_blank" rel="noopener">CME Group</a>.</p>
-<table class="manual" id="fut"></table>
-</div>
-<div>
-<h2>Carbon and compliance credits</h2>
-<p class="sub">Entered by hand. CARB: <a href="https://ww2.arb.ca.gov/resources/documents/weekly-lcfs-credit-transfer-activity-reports" target="_blank" rel="noopener">weekly LCFS credit transfers</a> and <a href="https://ww2.arb.ca.gov/our-work/programs/cap-and-trade-program/auction-information" target="_blank" rel="noopener">Cap-and-Invest auction results</a>. EPA: <a href="https://www.epa.gov/fuels-registration-reporting-and-compliance-help/rin-trades-and-price-information" target="_blank" rel="noopener">weekly RIN prices</a>, which EPA refreshes once a month.</p>
-<table class="manual" id="carb"></table>
-</div>
-<div>
-<h2>Alaska North Slope crude</h2>
-<p class="sub">Entered by hand. West Coast delivered price from the <a href="https://tax.alaska.gov/" target="_blank" rel="noopener">Alaska Department of Revenue</a>; the latest figure also appears on the <a href="https://dog.dnr.alaska.gov/Home/Newsroom" target="_blank" rel="noopener">Division of Oil and Gas</a> page.</p>
-<table class="manual" id="ans"></table>
-</div>
-<div>
-<h2>California refinery activity</h2>
-<p class="sub">Entered by hand from the California Energy Commission <a href="https://www.energy.ca.gov/data-reports/reports/weekly-fuels-watch" target="_blank" rel="noopener">Weekly Fuels Watch</a>. Statewide figures; enter them in the units CEC publishes.</p>
-<table class="manual" id="cec"></table>
-<p class="noprint" style="margin:8px 0 0"><button id="cecNew" class="ghost">Start a new week</button></p>
-</div>
-</div>
 
 <h2>California crude</h2>
 <p class="sub">EIA monthly surveys, plus weekly imports. First purchase prices are what buyers paid at the lease and run about two months behind. EIA has withheld the Midway-Sunset and Kern River field prices since late 2025, so the statewide average is shown. No free daily California posted price remains: Chevron and Plains stopped publishing theirs on January 1, 2025.</p>
@@ -119,7 +94,7 @@ footer a,.sub a,td a{color:var(--brand)}
 <div class="wrap"><table id="retail"></table></div>
 
 <footer>
-Sources: U.S. Energy Information Administration open data (spot prices republished by EIA from LSEG/Refinitiv; Weekly Petroleum Status Report; Gasoline and Diesel Fuel Update), California Air Resources Board, California Energy Commission, U.S. Environmental Protection Agency, Alaska Department of Revenue, CME Group. Not covered by public data: San Francisco and Pacific Northwest spot, West Coast jet fuel, renewable diesel, SAF, line space and paper differentials. This brief is compiled from public sources for information only and is not an industry price benchmark; do not use it to settle contracts.
+Sources: U.S. Energy Information Administration open data (spot prices republished by EIA from LSEG/Refinitiv; Weekly Petroleum Status Report; Gasoline and Diesel Fuel Update; Petroleum Marketing Monthly) and CME Group settlement pages. Every figure on this page is loaded automatically; nothing is typed in. Not covered, because no free source can be read automatically: San Francisco and Pacific Northwest spot, West Coast jet fuel, renewable diesel, SAF, RINs, LCFS and Cap-and-Invest prices, Alaska North Slope spot, line space and paper differentials. This brief is compiled from public sources for information only and is not an industry price benchmark; do not use it to settle contracts.
 </footer>
 </div>
 
@@ -232,24 +207,13 @@ function renderCrFut(){
   lg.forEach(function(r){var m=r.date.slice(0,7);if(months.indexOf(m)<0)months.push(m)});months.sort().reverse();
   if(months.indexOf(crMonth)<0)crMonth=lg[0]?lg[0].date.slice(0,7):nowM;
   var sel=$('crmonth');sel.innerHTML='';months.forEach(function(m){var o=el('option',{value:m,text:monthName(m)});if(m===crMonth)o.selected=true;sel.appendChild(o)});
-  /* which of the last five weekdays are not saved yet */
-  var miss=[],d=new Date();for(var i=0;i<12&&miss.length+0<5;i++){d=new Date(d.getTime()-DAY);if(d.getDay()>0&&d.getDay()<6){var k=localIso(d);if(!MAN.futlog.some(function(r){return r.date===k}))miss.push(fd(pd(k)).replace(/, \d{4}$/,''));else miss.push(null)}}
-  miss=miss.filter(function(x){return x});var w=$('crwarn');w.style.display=miss.length?'block':'none';
-  w.textContent=miss.length?'Not saved yet from the last five weekdays: '+miss.reverse().join(', ')+'. CME drops a trade date after five days, so pull these before they roll off (ignore any that were market holidays).':'';
-  head(t,['Settlement date','Brent ($/bbl)','WTI ($/bbl)','WTI minus Brent','Brent change','WTI change','']);
-  var nop=function(){},btn=el('button',{text:'Save'});
-  btn.addEventListener('click',function(){var wv=parseFloat(draft.wti),b=parseFloat(draft.brent);
-    if(!draft.date||!isFinite(wv)||!isFinite(b)){setStatus('Enter the settlement date and both prices before saving.',true);return}
-    MAN.futlog=MAN.futlog.filter(function(r){return r.date!==draft.date});MAN.futlog.push({date:draft.date,wti:wv,brent:b});crMonth=draft.date.slice(0,7);draft={date:'',wti:'',brent:''};
-    store('wcfb_manual',MAN);setStatus('');renderCrFut();renderHL();stamp()});
-  t.appendChild(el('tr',{cls:'noprint'},[el('td',null,[inp(draft,'date','date',nop)]),el('td',null,[inp(draft,'brent','number',nop)]),el('td',null,[inp(draft,'wti','number',nop)]),el('td',{colspan:3,cls:'na l',text:'New entry. A date already saved is replaced.'}),el('td',null,[btn])]));
+  head(t,['Settlement date','Brent ($/bbl)','WTI ($/bbl)','WTI minus Brent','Brent change','WTI change']);
   var a=mtd(crMonth);
-  if(a){var ar=el('tr',null,[el('td',{text:monthName(crMonth)+' average to date ('+a.n+(a.n===1?' day)':' days)')}),el('td',{text:num(a.brent,2)}),el('td',{text:num(a.wti,2)}),chg(a.wti-a.brent,2),el('td',{colspan:3,text:''})]);ar.style.fontWeight='600';t.appendChild(ar)}
+  if(a){var ar=el('tr',null,[el('td',{text:monthName(crMonth)+' average to date ('+a.n+(a.n===1?' day)':' days)')}),el('td',{text:num(a.brent,2)}),el('td',{text:num(a.wti,2)}),chg(a.wti-a.brent,2),el('td',{colspan:2,text:''})]);ar.style.fontWeight='600';t.appendChild(ar)}
   var rows=lg.filter(function(r){return r.date.slice(0,7)===crMonth});
-  if(!rows.length){t.appendChild(el('tr',null,[el('td',{colspan:7,cls:'na',text:'No settlements saved for this month.'})]));return}
-  rows.forEach(function(r){var pv=lg[lg.indexOf(r)+1],x=el('a',{href:'#',cls:'noprint',text:'remove'});
-    x.addEventListener('click',function(e){e.preventDefault();MAN.futlog=MAN.futlog.filter(function(q){return q.date!==r.date});store('wcfb_manual',MAN);renderCrFut();renderHL();stamp()});
-    t.appendChild(el('tr',null,[el('td',{text:fd(pd(r.date))}),el('td',{text:num(r.brent,2)}),el('td',{text:num(r.wti,2)}),chg(r.wti-r.brent,2),chg(pv?r.brent-pv.brent:null,2),chg(pv?r.wti-pv.wti:null,2),el('td',null,[x])]))});
+  if(!rows.length){t.appendChild(el('tr',null,[el('td',{colspan:6,cls:'na',text:'No settlements for this month.'})]));return}
+  rows.forEach(function(r){var pv=lg[lg.indexOf(r)+1];
+    t.appendChild(el('tr',null,[el('td',{text:fd(pd(r.date))}),el('td',{text:num(r.brent,2)}),el('td',{text:num(r.wti,2)}),chg(r.wti-r.brent,2),chg(pv?r.brent-pv.brent:null,2),chg(pv?r.wti-pv.wti:null,2)]))});
 }
 function copyMonth(){
   var by={};MAN.futlog.forEach(function(r){by[r.date]=r});var days=weekdays(crMonth);
@@ -258,30 +222,13 @@ function copyMonth(){
   var fb=function(){var ta=$('crtext');ta.style.display='block';ta.value=txt;ta.select();$('crmsg').textContent='Copy the highlighted text, then paste at cell C3.'};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
 }
+/* hand-entry sections were removed: blank their values so nothing typed earlier in this browser shows */
+MAN.fut={};MAN.lcfs={};MAN.cca={};MAN.rin={};MAN.ans={};MAN.cec={cur:{},prev:{}};
 var CEC=[['inputs','Crude oil inputs'],['gasprod','Gasoline production'],['dslprod','Diesel production'],['jetprod','Jet fuel production'],['gasstk','Gasoline stocks'],['dslstk','Diesel stocks'],['jetstk','Jet fuel stocks']];
 function vsSpot(k,name){var a=parseFloat(MAN.ans.v),p=MAN.ans.date?at(D.spot[k]||[],pd(MAN.ans.date)):null;if(!isFinite(a)||!p)return null;var d=+(a-p.v).toFixed(2);return{d:d,same:p.t===pd(MAN.ans.date),t:p.t,name:name}}
 function staleTag(date,days){if(!date)return null;var age=(Date.now()-pd(date))/DAY;return age>days?el('span',{cls:'stale',text:Math.round(age)+' days old'}):null}
 function inp(obj,field,type,on){var i=el('input',{type:type||'number',step:'any',value:obj[field]||''});i.addEventListener('change',function(){obj[field]=i.value;store('wcfb_manual',MAN);on()});return i}
-function renderManual(){
-  var f=$('fut'),c=$('carb'),re=function(){renderSpot();renderManual();renderDiff();renderHL()};
-  head(f,['Front-month contract','Settlement']);
-  var r=el('tr',null,[el('td',{text:'Settlement date'}),el('td',null,[inp(MAN.fut,'date','date',re)])]);var s=staleTag(MAN.fut.date,4);if(s)r.firstChild.appendChild(s);f.appendChild(r);
-  [['rbob','NYMEX RBOB gasoline (cts/gal)'],['ulsd','NYMEX ULSD (cts/gal)']].forEach(function(x){f.appendChild(el('tr',null,[el('td',{text:x[1]}),el('td',null,[inp(MAN.fut,x[0],'number',re)])]))});
-  head(c,['Credit','As of','Price']);
-  [[MAN.lcfs,'v','LCFS credit ($/MT), weekly average of all transfers',10],[MAN.cca,'v','Cap-and-Invest allowance ($/MT), last auction settlement',100],[MAN.rin,'d4','D4 RIN ($/RIN), biomass-based diesel, weekly average',45],[MAN.rin,'d6','D6 RIN ($/RIN), ethanol, weekly average',45]].forEach(function(x){
-    var td=el('td',{text:x[2]}),st=staleTag(x[0].date,x[3]);if(st)td.appendChild(st);
-    c.appendChild(el('tr',null,[td,el('td',null,[inp(x[0],'date','date',re)]),el('td',null,[inp(x[0],x[1],'number',re)])]));
-  });
-  var a=$('ans');head(a,['West Coast delivered','']);
-  var ar=el('tr',null,[el('td',{text:'Price date'}),el('td',null,[inp(MAN.ans,'date','date',re)])]),as=staleTag(MAN.ans.date,5);if(as)ar.firstChild.appendChild(as);a.appendChild(ar);
-  a.appendChild(el('tr',null,[el('td',{text:'Alaska North Slope ($/bbl)'}),el('td',null,[inp(MAN.ans,'v','number',re)])]));
-  [['wti','WTI'],['brent','Brent']].forEach(function(x){var v=vsSpot(x[0],x[1]),td=v?chg(v.d,2):el('td',{cls:'na',text:'—'});if(v&&!v.same)td.textContent+=' (spot of '+fd(v.t)+')';a.appendChild(el('tr',null,[el('td',{text:'Premium to '+x[1]+' spot ($/bbl)'}),td]))});
-  var ce=$('cec');head(ce,['Item','This week','Prior week','Change']);
-  ce.appendChild(el('tr',null,[el('td',{text:'Week ending'}),el('td',null,[inp(MAN.cec,'date','date',re)]),el('td',null,[inp(MAN.cec,'pdate','date',re)]),el('td',{text:''})]));
-  var cs=staleTag(MAN.cec.date,12);if(cs)ce.lastChild.firstChild.appendChild(cs);
-  CEC.forEach(function(x){var cu=parseFloat(MAN.cec.cur[x[0]]),pv=parseFloat(MAN.cec.prev[x[0]]);
-    ce.appendChild(el('tr',null,[el('td',{text:x[1]}),el('td',null,[inp(MAN.cec.cur,x[0],'number',re)]),el('td',null,[inp(MAN.cec.prev,x[0],'number',re)]),chg(isFinite(cu)&&isFinite(pv)?cu-pv:null,0)]))});
-}
+function renderManual(){}
 
 /* ---------- differentials ---------- */
 function last(k){var s=D.spot[k];return s&&s.length?s[s.length-1]:null}
@@ -294,13 +241,6 @@ function renderDiff(){
     if(!st){tr.appendChild(el('td',{colspan:5,cls:'na',text:'Needs two or more days of data for both markets'}))}
     else{tr.appendChild(el('td',{text:fd(st.last.t)}));tr.appendChild(chg(st.last.v,2));tr.appendChild(chg(st.prev?st.last.v-st.prev.v:null,2));
       tr.appendChild(st.week&&st.week!==st.last?chg(st.week.v,2):el('td',{text:'—'}));tr.appendChild(st.month&&st.month!==st.last?chg(st.month.v,2):el('td',{text:'—'}))}
-    t.appendChild(tr);
-  });
-  [['la_gas','rbob','RBOB regular gasoline','NYMEX RBOB front month'],['la_dsl','ulsd','CARB diesel','NYMEX ULSD front month']].forEach(function(x){
-    var tr=el('tr',null,[el('td',{text:x[2]}),el('td',{cls:'l',text:x[3]})]),f=parseFloat(MAN.fut[x[1]]),p=MAN.fut.date?at(D.spot[x[0]]||[],pd(MAN.fut.date)):null;
-    if(!isFinite(f)||!MAN.fut.date){tr.appendChild(el('td',{colspan:5,cls:'na',text:'Enter the settlement and its date below'}))}
-    else if(!p||p.t!==pd(MAN.fut.date)){tr.appendChild(el('td',{colspan:5,cls:'na',text:'No spot price for '+fd(pd(MAN.fut.date))+'; dates must match'}))}
-    else{tr.appendChild(el('td',{text:fd(p.t)}));tr.appendChild(chg(p.v-f,2));tr.appendChild(el('td',{colspan:3,cls:'na',text:'One settlement on file'}))}
     t.appendChild(tr);
   });
 }
@@ -433,7 +373,6 @@ function load(){
 $('rptDate').textContent=fd(Date.now()-new Date().getTimezoneOffset()*6e4,true);
 $('load').addEventListener('click',load);$('print').addEventListener('click',function(){window.print()});
 $('crmonth').addEventListener('change',function(){crMonth=this.value;renderCrFut()});$('crcopy').addEventListener('click',copyMonth);
-$('cecNew').addEventListener('click',function(){MAN.cec.prev=MAN.cec.cur;MAN.cec.pdate=MAN.cec.date;MAN.cec.cur={};MAN.cec.date='';store('wcfb_manual',MAN);renderManual();renderHL()});
 $('key').addEventListener('keydown',function(e){if(e.key==='Enter')load()});
 var wkc=['Item','Week ending','Latest','Week change','Year ago','Year change'];
 section('crude',['Item','Period','Latest','Change','Year ago','Year change'],'Loads with an EIA key');section('stocks',wkc,'Loads with an EIA key');section('retail',wkc,'Loads with an EIA key');
@@ -441,9 +380,8 @@ snapshot();renderAll();
 function getJson(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 getJson('data/settlements.json').then(function(j){
   var rows=(j.settlements||[]).filter(function(r){return r.date&&isFinite(r.brent)&&isFinite(r.wti)});if(!rows.length)return;
-  var by={};MAN.futlog.forEach(function(r){by[r.date]=r});rows.forEach(function(r){by[r.date]={date:r.date,brent:+r.brent,wti:+r.wti}});
-  MAN.futlog=Object.keys(by).map(function(k){return by[k]});store('wcfb_manual',MAN);
-  $('crsrc').textContent='Loaded automatically from the data file'+(j.updated?', last updated '+fd(pd(j.updated)):'')+'. The entry row is only for filling a day the update missed.';
+  MAN.futlog=rows.map(function(r){return{date:r.date,brent:+r.brent,wti:+r.wti}});
+  $('crsrc').textContent=j.updated?'Latest trade date on file: '+fd(pd(j.updated))+'.':'';
   renderCrFut();renderHL();stamp();
 }).catch(function(){});
 var k=store('wcfb_key');
