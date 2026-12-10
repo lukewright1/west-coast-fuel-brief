@@ -62,6 +62,11 @@ footer a,.sub a,td a{color:var(--brand)}
 <h2>Highlights</h2>
 <ul class="hl" id="hl"><li class="na">Load data to generate highlights.</li></ul>
 
+<div id="cmt" style="display:none"><h2>Market commentary</h2>
+<p class="sub" id="cmtby"></p>
+<div id="cmtbody"></div>
+<p class="sub" id="cmtsrc"></p></div>
+
 <h2>Brent and WTI crude futures: daily settlements</h2>
 <p class="sub">Front-month settlements from CME Group's <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI</a> settlement pages: the first contract month listed on each trade date.</p>
 <p class="sub" id="crsrc"></p>
@@ -383,6 +388,15 @@ getJson('data/settlements.json').then(function(j){
   MAN.futlog=rows.map(function(r){return{date:r.date,brent:+r.brent,wti:+r.wti}});
   $('crsrc').textContent=j.updated?'Latest trade date on file: '+fd(pd(j.updated))+'.':'';
   renderCrFut();renderHL();stamp();
+}).catch(function(){});
+getJson('data/commentary.json').then(function(j){
+  if(!j.sections||!j.sections.length)return;
+  $('cmtby').textContent=(j.date?fd(pd(j.date),true)+'. ':'')+(j.byline||'');
+  var body=$('cmtbody');body.innerHTML='';
+  j.sections.forEach(function(x){body.appendChild(el('p',{style:'margin:8px 0'},[el('b',{text:x.title+'. '}),String(x.text||'')]))});
+  var src=$('cmtsrc');src.innerHTML='';
+  (j.sources||[]).filter(function(x){return /^https:\/\//.test(x.url||'')}).forEach(function(x,i){src.appendChild(document.createTextNode(i?' · ':'News sources: '));src.appendChild(el('a',{href:x.url,target:'_blank',rel:'noopener',text:x.title||x.url}))});
+  $('cmt').style.display='block';
 }).catch(function(){});
 var k=store('wcfb_key');
 getJson('data/eia.json').then(function(j){if(!j.data)throw 0;PRE=j.data;

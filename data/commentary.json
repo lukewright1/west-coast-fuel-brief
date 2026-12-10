@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-10",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Brent has fallen in five of the six sessions since December 1. It settled at $89.70 on December 9, down $5.74 over that stretch, and WTI settled at $82.01, down $4.40. News reports tie the slide to larger-than-expected U.S. inventory builds and forecasts of a global surplus in 2027. The same reports say the floor under prices is the war involving Iran: tanker attacks in the Persian Gulf, strikes on Saudi facilities and sanctions on Iranian exports. Because Brent has dropped more than WTI, WTI's discount narrowed from $9.03 to $7.69."
+  },
+  {
+   "title": "Diesel",
+   "text": "Diesel is the biggest mover on this page, and the move is national. Los Angeles CARB diesel closed at 352.20 cts/gal on December 8, down 47.50 cts in a week and 101.30 cts in a month. New York Harbor ULSD fell 106.00 cts over the same month and Gulf Coast jet fuel fell 122.80 cts. The EIA reported a 5.9 million barrel rise in U.S. distillate stocks for the week ended December 4, with stocks still about 5% below the five-year average. On the West Coast, distillate stocks rose 960 thousand barrels to 12.1 million, 5.4% above a year ago. Los Angeles has fallen slightly less than New York, so its premium widened to 11.50 cts from 6.80 cts a month ago."
+  },
+  {
+   "title": "West Coast gasoline",
+   "text": "Los Angeles gasoline is holding up while the rest of the country weakens. It closed at 296.90 cts/gal, up 9.80 cts on the day and roughly flat on the week, while New York Harbor lost 5.80 cts over the week. The Los Angeles premium to New York Harbor is now 68.00 cts, up from 51.00 cts a month ago. West Coast gasoline stocks are 26.8 million barrels, 5.8% below a year ago, even with refinery utilization at 92.9%. At the pump, California regular averaged $5.132, down 5.5 cts on the week and 20% above a year ago."
+  },
+  {
+   "title": "West Coast crude supply",
+   "text": "West Coast commercial crude stocks fell 2.5 million barrels to 42.0 million in the week ended December 4, 12.2% below a year ago, even as imports jumped to 1.47 million b/d. The latest lease price for California crude is for September: $93.37 a barrel, $3.94 under the WTI spot average for that month."
+  },
+  {
+   "title": "What to watch",
+   "text": "The next EIA weekly report will show whether the distillate builds continue. The January WTI contract expires later this month; when it does, the front-month settlement in the table above switches to February, which can move the number for that reason alone."
+  }
+ ],
+ "sources": [
+  {
+   "title": "EnergyNow: oil prices hold steady, December 9",
+   "url": "https://energynow.com/2026/12/oil-prices-hold-steady-as-middle-east-supply-threats-offset-larger-than-expected-u-s-inventory-builds/"
+  },
+  {
+   "title": "FleetOwner: U.S. diesel prices fall for sixth straight week",
+   "url": "https://www.fleetowner.com/emissions-efficiency/news/55423803/us-diesel-prices-fall-for-sixth-straight-week-as-crude-oil-drops-below-90"
+  },
+  {
+   "title": "OPIS via MarketScreener: diesel futures, December 7",
+   "url": "https://www.marketscreener.com/news/nymex-overview-diesel-futures-seeing-third-day-of-solid-declines-opis-ce7851d3dc8df225"
+  },
+  {
+   "title": "EIA Gasoline and Diesel Fuel Update",
+   "url": "https://www.eia.gov/petroleum/gasdiesel/"
+  }
+ ]
+}
