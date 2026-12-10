@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>West Coast Fuel Market Brief</title>
 <style>
-:root{--ink:#16242c;--muted:#5d6b73;--line:#d9dfe2;--band:#f3f5f4;--brand:#0e4b43;--accent:#c7802a;--up:#9c3f1c;--down:#14695a;--warn:#8a5a00;--warnbg:#fdf3dc}
+:root{--brent:#1F5FAE;--wti:#00B0F0;--ink:#16242c;--muted:#5d6b73;--line:#d9dfe2;--band:#f3f5f4;--brand:#0e4b43;--accent:#c7802a;--up:#9c3f1c;--down:#14695a;--warn:#8a5a00;--warnbg:#fdf3dc}
 *{box-sizing:border-box}
 body{margin:0;background:#e9eceb;color:var(--ink);font-family:"Century Gothic",CenturyGothic,"URW Gothic",AppleGothic,"Avenir Next",Futura,sans-serif;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
 .page{max-width:980px;margin:0 auto;background:#fff;padding:28px 34px 40px}
@@ -39,6 +39,14 @@ ul.hl{margin:6px 0 0;padding-left:18px}ul.hl li{margin:4px 0}
 .manual input{font:inherit;width:80px;text-align:right;border:1px solid #c6ced2;padding:3px 5px;background:#fffef6}
 .manual input[type=date]{width:118px;text-align:left}
 .stale{display:inline-block;font-size:10px;background:var(--warnbg);color:var(--warn);border:1px solid #e7cf94;padding:0 5px;margin-left:6px;text-transform:uppercase;letter-spacing:.6px}
+.hero{display:flex;gap:40px;flex-wrap:wrap;margin:16px 0 6px}
+.hero .l{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.hero .l i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.hero .n{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.3px}
+.hero .c{font-size:12px;color:var(--muted)}
+#crchart{position:relative}
+#crtip{position:absolute;top:4px;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(22,36,44,.12);padding:7px 10px;font-size:12px;line-height:1.55;white-space:nowrap;display:none;border-radius:4px;z-index:2}
+#crtip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .legend{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin-top:4px}
 .sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
 footer{margin-top:28px;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted)}
@@ -76,8 +84,9 @@ footer a,.sub a,td a{color:var(--brand)}
 <p class="sub">Front-month settlements from CME Group's <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI</a> settlement pages: the first contract month listed on each trade date. Days marked CME were read from those pages. Days marked Unverified are closes from a free quote site, shown as hollow points, and are replaced once the CME figure is read. Each recent row links to CME's page for that trade date; CME keeps only the five most recent dates.</p>
 <p class="sub" id="crsrc"></p>
 <p class="noprint" style="margin:10px 0 6px"><label for="crmonth">Month </label><select id="crmonth" style="font:inherit;padding:4px 6px"></select> <a id="crxl" class="xl" download>Download Excel</a></p>
+<div class="hero" id="crhero"></div>
 <div id="crchart"></div>
-<div class="legend"><span><i class="sw" style="background:#0e4b43"></i>Brent</span><span><i class="sw" style="background:#c7802a"></i>WTI</span><span><i class="sw" style="background:#5d6b73;opacity:.3;height:10px"></i>Shaded gap: WTI minus Brent</span><span>$/bbl</span></div>
+<div class="legend"><span><i class="sw" style="background:var(--brent)"></i>Brent</span><span><i class="sw" style="background:var(--wti)"></i>WTI</span><span><i class="sw" style="background:var(--wti);opacity:.2;height:10px"></i>Shaded gap: WTI minus Brent, $/bbl</span><span>Hollow point: unverified</span></div>
 <div class="wrap" style="margin-top:10px"><table class="manual" id="crfut"></table></div>
 
 <h2>Spot prices</h2>
@@ -233,35 +242,56 @@ function renderCrFut(){
     t.appendChild(el('tr',null,[el('td',{text:fd(pd(r.date))}),el('td',{text:num(r.brent,2)}),el('td',{text:num(r.wti,2)}),chg(r.wti-r.brent,2),chg(pv?r.brent-pv.brent:null,2),chg(pv?r.wti-pv.wti:null,2),r.src==='u'?el('td',null,[el('span',{cls:'stale',text:'Unverified'})]):el('td',{text:'CME'}),ck]))});
 }
 function renderCrChart(){
-  var box=$('crchart');box.innerHTML='';
+  var box=$('crchart'),hero=$('crhero'),BR='#1F5FAE',WT='#00B0F0',INK='#16242c',MUTE='#5d6b73';box.innerHTML='';hero.innerHTML='';
   var days=weekdays(crMonth),by={};MAN.futlog.forEach(function(r){by[r.date]=r});
   var pts=days.map(function(d,i){return by[d]?{i:i,d:d,b:by[d].brent,w:by[d].wti,s:by[d].wti-by[d].brent,u:by[d].src==='u'}:null}).filter(function(x){return x});
   if(!pts.length)return;
-  var ns='http://www.w3.org/2000/svg',W=900,L=52,R=64,T1=26,H1=250,H=T1+H1+48;
+  var last=pts[pts.length-1],prev=pts.length>1?pts[pts.length-2]:null,first=pts[0];
+  /* headline numbers: the latest settlements and the spread */
+  function money(v){return(v<0?'-':'')+'$'+num(Math.abs(v),2)}
+  function move(d,unit){var r=+d.toFixed(2);return r===0?'unchanged':(r>0?'▲ ':'▼ ')+'$'+num(Math.abs(r),2)+unit}
+  [['Brent',BR,last.b,prev?move(last.b-prev.b,' on the day'):''],['WTI',WT,last.w,prev?move(last.w-prev.w,' on the day'):''],
+   ['WTI minus Brent',null,last.s,pts.length>1?(Math.abs(last.s)<Math.abs(first.s)?'Narrower':'Wider')+' by $'+num(Math.abs(Math.abs(last.s)-Math.abs(first.s)),2)+' since '+fd(pd(first.d)).replace(/, \d{4}$/,''):'']].forEach(function(h){
+    var l=el('div',{cls:'l'});if(h[1]){var dot=el('i');dot.style.background=h[1];l.appendChild(dot)}l.appendChild(document.createTextNode(h[0]));
+    hero.appendChild(el('div',null,[l,el('div',{cls:'n',text:money(h[2])}),el('div',{cls:'c',text:h[3]})]))});
+  hero.appendChild(el('div',{style:'margin-left:auto;align-self:flex-end'},[el('div',{cls:'c',text:'Settled '+fd(pd(last.d))+(last.u?' (unverified)':'')})]));
+
+  var ns='http://www.w3.org/2000/svg',W=900,L=46,R=104,T1=12,H1=250,H=T1+H1+48;
   var svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');svg.setAttribute('role','img');
   svg.setAttribute('aria-label',monthName(crMonth)+' Brent and WTI settlements with the WTI minus Brent spread');
   function add(tag,a,txt){var e=document.createElementNS(ns,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
   function X(i){return L+(days.length>1?i/(days.length-1):0.5)*(W-L-R)}
-  function scale(vals,steps,top,h){var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),st=steps.filter(function(x){return(hi-lo)/x<=4})[0]||steps[steps.length-1];
-    lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi===lo){hi+=st;lo-=st}
-    return{lo:lo,hi:hi,st:st,y:function(v){return top+(hi-v)/(hi-lo)*h}}}
-  var P=scale(pts.map(function(p){return p.b}).concat(pts.map(function(p){return p.w})),[1,2,5,10,20,50],T1,H1);
-  add('text',{x:L,y:14,'font-size':12.5,'font-weight':600,fill:'#16242c'},monthName(crMonth)+': Brent and WTI front-month settlements');
-  [[P,2]].forEach(function(z){var sc=z[0],dp=sc.st<1?2:0;for(var v=sc.lo;v<=sc.hi+1e-9;v+=sc.st){add('line',{x1:L,x2:W-R,y1:sc.y(v),y2:sc.y(v),stroke:'#e3e7e9'});add('text',{x:L-6,y:sc.y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},(v<0?'-':'')+'$'+num(Math.abs(v),dp))}});
+  var vals=pts.map(function(p){return p.b}).concat(pts.map(function(p){return p.w})),lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
+  var st=[1,2,5,10,20,50].filter(function(x){return(hi-lo)/x<=4})[0]||50;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi===lo){hi+=st;lo-=st}
+  function Y(v){return T1+(hi-v)/(hi-lo)*H1}
+  for(var v=lo;v<=hi+1e-9;v+=st){add('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#eef1f2','stroke-width':1});add('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:MUTE},'$'+num(v,0))}
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  days.forEach(function(d,i){var x=X(i)+3,y=T1+H1+14;add('text',{x:x,y:y,'text-anchor':'end','font-size':10.5,fill:'#5d6b73',transform:'rotate(-45 '+x.toFixed(1)+' '+y+')'},(+d.slice(8))+'-'+MON[+d.slice(5,7)-1])});
-  function line(key,sc,color){
-    if(pts.length>1)add('path',{fill:'none',stroke:color,'stroke-width':2,'stroke-linecap':'round',d:smoothPath(pts.map(function(p){return[X(p.i),sc.y(p[key])]}))});
-    pts.forEach(function(p){var c=add('circle',p.u?{cx:X(p.i),cy:sc.y(p[key]),r:3.2,fill:'#fff',stroke:color,'stroke-width':1.6}:{cx:X(p.i),cy:sc.y(p[key]),r:3,fill:color,stroke:'#fff','stroke-width':1});var tt=document.createElementNS(ns,'title');tt.textContent=fd(pd(p.d))+': '+(p[key]<0?'-':'')+'$'+num(Math.abs(p[key]),2);c.appendChild(tt)});
-    var last=pts[pts.length-1];add('text',{x:X(last.i)+8,y:sc.y(last[key])+4,'font-size':11.5,'font-weight':600,fill:color},(last[key]<0?'-':'')+'$'+num(Math.abs(last[key]),2));
-  }
-  /* the spread is the shaded gap between the two lines, labeled each day */
-  var top=pts.map(function(p){return[X(p.i),P.y(p.b)]}),bot=pts.map(function(p){return[X(p.i),P.y(p.w)]}).reverse();
-  if(pts.length>1)add('path',{fill:'#5d6b73','fill-opacity':.13,stroke:'none',d:smoothPath(top)+'L'+smoothPath(bot).slice(1)+'Z'});
+  days.forEach(function(d,i){var x=X(i)+3,y=T1+H1+14;add('text',{x:x,y:y,'text-anchor':'end','font-size':10.5,fill:MUTE,transform:'rotate(-45 '+x.toFixed(1)+' '+y+')'},(+d.slice(8))+'-'+MON[+d.slice(5,7)-1])});
+  /* the spread is the shaded gap between the two lines */
+  var top=pts.map(function(p){return[X(p.i),Y(p.b)]}),bot=pts.map(function(p){return[X(p.i),Y(p.w)]});
+  if(pts.length>1)add('path',{fill:WT,'fill-opacity':.1,stroke:'none',d:smoothPath(top)+'L'+smoothPath(bot.slice().reverse()).slice(1)+'Z'});
   var step=pts.length>16?2:1;
-  pts.forEach(function(p,k){var last=k===pts.length-1;if(!last&&(pts.length-1-k)%step)return;
-    add('text',{x:Math.max(X(p.i),L+15),y:(P.y(p.b)+P.y(p.w))/2+4,'text-anchor':'middle','font-size':last?12:10.5,'font-weight':last?700:400,fill:'#16242c'},(p.s<0?'-':'+')+num(Math.abs(p.s),2))});
-  line('b',P,'#0e4b43');line('w',P,'#c7802a');
+  pts.forEach(function(p,k){var isLast=k===pts.length-1;if(isLast||(pts.length-1-k)%step)return;
+    add('text',{x:Math.max(X(p.i),L+17),y:(Y(p.b)+Y(p.w))/2+4-(k===0&&days.length>12?13:0),'text-anchor':'middle','font-size':10.5,fill:MUTE},(p.s<0?'-':'+')+num(Math.abs(p.s),2))});
+  var guide=add('line',{x1:0,x2:0,y1:T1,y2:T1+H1,stroke:'#b9c2c6','stroke-width':1,visibility:'hidden'});
+  [[top,BR,'b'],[bot,WT,'w']].forEach(function(z){
+    if(pts.length>1)add('path',{fill:'none',stroke:z[1],'stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round',d:smoothPath(z[0])});
+    pts.forEach(function(p,k){var isLast=k===pts.length-1,r=isLast?5:3.4;
+      add('circle',p.u?{cx:X(p.i),cy:Y(p[z[2]]),r:r,fill:'#fff',stroke:z[1],'stroke-width':2}:{cx:X(p.i),cy:Y(p[z[2]]),r:r,fill:z[1],stroke:'#fff','stroke-width':2})})});
+  /* names and values at the line ends, in text ink; the colored end dot carries identity */
+  var yb=Y(last.b),yw=Y(last.w);if(Math.abs(yw-yb)<30){var mid=(yb+yw)/2,s2=yb<=yw?-1:1;yb=mid+s2*15;yw=mid-s2*15}
+  [['Brent',last.b,yb],['WTI',last.w,yw]].forEach(function(e){add('text',{x:X(last.i)+12,y:e[2]-2,'font-size':11,fill:MUTE},e[0]);add('text',{x:X(last.i)+12,y:e[2]+13,'font-size':13.5,'font-weight':700,fill:INK},money(e[1]))});
+  if(Math.abs(Y(last.w)-Y(last.b))>46)add('text',{x:X(last.i)+12,y:(Y(last.b)+Y(last.w))/2+11,'font-size':11.5,'font-weight':600,fill:MUTE},'gap '+money(last.s));
+  /* hover: a guide line and a small card for the day under the pointer */
+  var tip=el('div',{id:'crtip'});box.appendChild(tip);
+  function show(p){guide.setAttribute('x1',X(p.i));guide.setAttribute('x2',X(p.i));guide.setAttribute('visibility','visible');tip.innerHTML='';
+    tip.appendChild(el('div',null,[el('b',{text:fd(pd(p.d))+(p.u?' (unverified)':'')})]));
+    [[BR,'Brent',money(p.b)],[WT,'WTI',money(p.w)],[null,'WTI minus Brent',money(p.s)]].forEach(function(r){var row=el('div');if(r[0]){var d=el('i');d.style.background=r[0];row.appendChild(d)}row.appendChild(document.createTextNode(r[1]+'  '));row.appendChild(el('b',{text:r[2]}));tip.appendChild(row)});
+    tip.style.display='block';var f=X(p.i)/W;tip.style.left=f<.6?'calc('+(f*100).toFixed(1)+'% + 14px)':'auto';tip.style.right=f<.6?'auto':'calc('+((1-f)*100).toFixed(1)+'% + 14px)'}
+  function hide(){guide.setAttribute('visibility','hidden');tip.style.display='none'}
+  var half=days.length>1?(W-L-R)/(days.length-1)/2:40;
+  pts.forEach(function(p){var z=add('rect',{x:X(p.i)-half,y:T1,width:half*2,height:H1,fill:'transparent',tabindex:0,'aria-label':fd(pd(p.d))+': Brent '+money(p.b)+', WTI '+money(p.w)+', spread '+money(p.s)});
+    z.addEventListener('mouseenter',function(){show(p)});z.addEventListener('focus',function(){show(p)});z.addEventListener('mouseleave',hide);z.addEventListener('blur',hide)});
   box.appendChild(svg);
 }
 /* hand-entry sections were removed: blank their values so nothing typed earlier in this browser shows */
@@ -310,14 +340,17 @@ function renderChart(){
   A=A.filter(function(p){return p.t>=t0});B=B.filter(function(p){return p.t>=t0});MA=MA.filter(function(p){return p.t>=t0});MB=MB.filter(function(p){return p.t>=t0});all=A.concat(B);
   var lo=Math.min.apply(null,all.map(function(p){return p.v})),hi=Math.max.apply(null,all.map(function(p){return p.v}));
   var step=[5,10,20,25,50,100,200].filter(function(s){return(hi-lo)/s<=6})[0]||500;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi=lo+step;
-  var W=900,H=250,L=48,R=14,T=10,Bm=26,ns='http://www.w3.org/2000/svg';
+  var W=900,H=250,L=48,R=118,T=10,Bm=26,ns='http://www.w3.org/2000/svg';
   var svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');
   function X(t){return L+(t-t0)/(t1-t0)*(W-L-R)}function Y(v){return T+(hi-v)/(hi-lo)*(H-T-Bm)}
   function add(tag,a,txt){var e=document.createElementNS(ns,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e)}
-  for(var v=lo;v<=hi+1e-9;v+=step){add('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#e3e7e9'});add('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},num(v,0))}
+  for(var v=lo;v<=hi+1e-9;v+=step){add('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#eef1f2'});add('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},num(v,0))}
   for(var i=0;i<=3;i++){var tt=t0+(t1-t0)*i/3;add('text',{x:X(tt),y:H-6,'text-anchor':i===0?'start':i===3?'end':'middle','font-size':11,fill:'#5d6b73'},fd(tt))}
   [[A,'#0e4b43'],[B,'#c7802a']].forEach(function(s){if(s[0].length>1)add('path',{fill:'none',stroke:s[1],'stroke-width':2,'stroke-linecap':'round',d:smoothPath(s[0].map(function(p){return[X(p.t),Y(p.v)]}))})});
   [[MA,'#0e4b43'],[MB,'#c7802a']].forEach(function(s){if(s[0].length>1)add('path',{fill:'none',stroke:s[1],'stroke-width':1.6,'stroke-dasharray':'2 5','stroke-linecap':'round',opacity:.85,d:smoothPath(s[0].map(function(p){return[X(p.t),Y(p.v)]}))})});
+  var ends=[[A,'#0e4b43','Gasoline'],[B,'#c7802a','CARB diesel']].filter(function(e){return e[0].length}).map(function(e){var q=e[0][e[0].length-1];return{c:e[1],n:e[2],v:q.v,x:X(q.t),y:Y(q.v)}});
+  if(ends.length===2&&Math.abs(ends[0].y-ends[1].y)<30){var m2=(ends[0].y+ends[1].y)/2,up=ends[0].y<=ends[1].y?0:1;ends[up].y=m2-15;ends[1-up].y=m2+15}
+  ends.forEach(function(e){add('circle',{cx:e.x,cy:Y(e.v),r:5,fill:e.c,stroke:'#fff','stroke-width':2});add('text',{x:e.x+12,y:e.y-2,'font-size':11,fill:'#5d6b73'},e.n);add('text',{x:e.x+12,y:e.y+13,'font-size':13.5,'font-weight':700,fill:'#16242c'},num(e.v,2))});
   box.appendChild(svg);
 }
 
