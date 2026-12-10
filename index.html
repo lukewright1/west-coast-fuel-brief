@@ -115,8 +115,9 @@ footer a,.sub a,td a{color:var(--brand)}
 <div><div id="c5title" style="font-size:14px;font-weight:700;color:var(--ink)"></div><div class="sub" id="c5sub" style="margin:2px 0 0"></div></div>
 <div class="noprint"><button id="c5us" class="ghost" style="padding:4px 12px;font-size:12px">U.S.</button><button id="c5wc" class="ghost" style="padding:4px 12px;font-size:12px;margin-left:-1px">West Coast</button></div>
 </div>
+<div id="c5leg" style="display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12px;color:var(--muted,#5d6b73)"></div>
 <div id="c5chart" style="position:relative;margin-top:6px"></div>
-<p class="sub" style="margin-top:2px">Data: U.S. Energy Information Administration, Weekly Petroleum Status Report. Shaded band: lowest to highest level for each week over the previous five years; faint lines are those years. Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA, U.S. series</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTP51&amp;f=W" target="_blank" rel="noopener">EIA, West Coast series</a></p>
+<p class="sub" style="margin-top:2px">Data: U.S. Energy Information Administration, Weekly Petroleum Status Report. Shaded band: lowest to highest level for each week over the previous five years; the lines inside it are those years, lighter for earlier years (key above the chart; hover for each year's level). Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA, U.S. series</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTP51&amp;f=W" target="_blank" rel="noopener">EIA, West Coast series</a></p>
 </div>
 
 <h2>Retail prices</h2>
@@ -440,6 +441,10 @@ function renderC5(){
   $('c5title').textContent=name+' commercial crude oil stocks';
   $('c5sub').textContent='Million barrels \u00b7 week ending '+fd(lastP.t)+(prevYears.length?' \u00b7 against '+prevYears[0]+'\u2013'+prevYears[prevYears.length-1]:'');
   [['c5us','NUS'],['c5wc','R50']].forEach(function(b){var on=C5.area===b[1],e=$(b[0]);e.style.background=on?'var(--brand)':'#fff';e.style.color=on?'#fff':'var(--brand)'});
+  var RAMP=['#c9d6de','#a6bccb','#7f9fb5','#5a829d','#3a6584'],leg=$('c5leg');leg.innerHTML='';
+  function sw(c,w,t,bold){var i=el('span');i.style.cssText='display:inline-block;width:22px;height:0;border-top:'+w+'px solid '+c+';vertical-align:middle;margin-right:6px';var o=el('span',null,[i,bold?el('b',{text:t}):t]);o.style.whiteSpace='nowrap';leg.appendChild(o)}
+  prevYears.forEach(function(y,i){sw(RAMP[i+5-prevYears.length],2,String(y))});sw('#12324a',3,String(yr),1);
+  if(prevYears.length){var n=el('span',{text:'Lighter line = earlier year'});n.style.whiteSpace='nowrap';leg.appendChild(n)}
   var all=cur.map(function(p){return p.v});band.forEach(function(b){all.push(b.lo,b.hi)});
   var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),st=[1,2,5,10,20,25,50,100].filter(function(x){return(hi-lo)/x<=4})[0]||200;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
   var box=$('c5chart'),ns='http://www.w3.org/2000/svg',W=900,H=300,L=46,R=92,T=12,B=28;box.innerHTML='';
@@ -450,7 +455,7 @@ function renderC5(){
   ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach(function(m,i){add('text',{x:X((Date.UTC(yr,i,1)-Date.UTC(yr,0,1))/DAY),y:H-8,'font-size':11,fill:'#5d6b73'},i?m:m+' '+yr)});
   if(prevYears.length){
     add('path',{fill:'#5d6b73','fill-opacity':.12,stroke:'none',d:poly(band.map(function(b){return[X(b.d),Y(b.hi)]}))+'L'+poly(band.slice().reverse().map(function(b){return[X(b.d),Y(b.lo)]})).slice(1)+'Z'});
-    prevYears.forEach(function(y){add('path',{fill:'none',stroke:'#5d6b73','stroke-opacity':.28,'stroke-width':1,'stroke-linejoin':'round',d:poly(grid.map(function(g){return[X(g),Y(atDay(byYear[y],g))]}))})});
+    prevYears.forEach(function(y,i){add('path',{fill:'none',stroke:RAMP[i+5-prevYears.length],'stroke-width':1.5,'stroke-linejoin':'round',d:poly(grid.map(function(g){return[X(g),Y(atDay(byYear[y],g))]}))})});
     var mid=band[Math.round(band.length*.74)];add('text',{x:X(mid.d),y:Y(mid.hi)-8,'text-anchor':'middle','font-size':11,fill:'#5d6b73'},'previous five-year range ('+prevYears[0]+'\u2013'+prevYears[prevYears.length-1]+')');
   }
   var guide=add('line',{x1:0,x2:0,y1:T,y2:H-B,stroke:'#b9c2c6','stroke-width':1,visibility:'hidden'});
@@ -462,6 +467,7 @@ function renderC5(){
     var z=add('rect',{x:x0,y:T,width:Math.max(x1-x0,2),height:H-T-B,fill:'transparent'});
     z.addEventListener('mouseenter',function(){guide.setAttribute('x1',X(p.d));guide.setAttribute('x2',X(p.d));guide.setAttribute('visibility','visible');tip.innerHTML='';
       tip.appendChild(el('div',null,[el('b',{text:'Week ending '+fd(p.t)})]));tip.appendChild(el('div',null,[yr+':  ',el('b',{text:num(p.v,1)+' million bbl'})]));
+      prevYears.slice().reverse().forEach(function(y){tip.appendChild(el('div',{text:y+':  '+num(atDay(byYear[y],p.d),1)}))});
       if(prevYears.length){tip.appendChild(el('div',{text:'Five-year range:  '+num(b.lo,1)+' to '+num(b.hi,1)}));tip.appendChild(el('div',{text:'Five-year average:  '+num(b.avg,1)+' ('+(p.v>=b.avg?'+':'')+num(p.v-b.avg,1)+')'}))}
       tip.style.display='block';var f=X(p.d)/W;tip.style.left=f<.6?'calc('+(f*100).toFixed(1)+'% + 14px)':'auto';tip.style.right=f<.6?'auto':'calc('+((1-f)*100).toFixed(1)+'% + 14px)'});
     z.addEventListener('mouseleave',function(){guide.setAttribute('visibility','hidden');tip.style.display='none'})});
