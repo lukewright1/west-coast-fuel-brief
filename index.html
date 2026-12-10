@@ -72,7 +72,9 @@ footer a,.sub a,td a{color:var(--brand)}
 <p class="sub" id="crsrc"></p>
 <p class="noprint" style="margin:10px 0 6px"><label for="crmonth">Month </label><select id="crmonth" style="font:inherit;padding:4px 6px"></select> <button id="crcopy" class="ghost">Copy month for Excel</button> <span id="crmsg" class="sub"></span></p>
 <textarea id="crtext" class="noprint" style="display:none;width:100%;height:60px;font:inherit"></textarea>
-<div class="wrap"><table class="manual" id="crfut"></table></div>
+<div id="crchart"></div>
+<div class="legend"><span><i class="sw" style="background:#0e4b43"></i>Brent</span><span><i class="sw" style="background:#c7802a"></i>WTI</span><span><i class="sw" style="background:#5d6b73"></i>WTI minus Brent (lower panel)</span><span>$/bbl</span></div>
+<div class="wrap" style="margin-top:10px"><table class="manual" id="crfut"></table></div>
 
 <h2>Spot prices</h2>
 <p class="sub">Daily closing spot prices republished by EIA. These are physical spot prices, not CME futures settlements, and EIA posts them about one business day late. Products in cts/gal, crude in $/bbl. Low and high are the 30-day range of daily closes, not an intraday trading range.</p>
@@ -213,12 +215,40 @@ function renderCrFut(){
   if(months.indexOf(crMonth)<0)crMonth=lg[0]?lg[0].date.slice(0,7):nowM;
   var sel=$('crmonth');sel.innerHTML='';months.forEach(function(m){var o=el('option',{value:m,text:monthName(m)});if(m===crMonth)o.selected=true;sel.appendChild(o)});
   head(t,['Settlement date','Brent ($/bbl)','WTI ($/bbl)','WTI minus Brent','Brent change','WTI change']);
+  renderCrChart();
   var a=mtd(crMonth);
   if(a){var ar=el('tr',null,[el('td',{text:monthName(crMonth)+' average to date ('+a.n+(a.n===1?' day)':' days)')}),el('td',{text:num(a.brent,2)}),el('td',{text:num(a.wti,2)}),chg(a.wti-a.brent,2),el('td',{colspan:2,text:''})]);ar.style.fontWeight='600';t.appendChild(ar)}
   var rows=lg.filter(function(r){return r.date.slice(0,7)===crMonth});
   if(!rows.length){t.appendChild(el('tr',null,[el('td',{colspan:6,cls:'na',text:'No settlements for this month.'})]));return}
   rows.forEach(function(r){var pv=lg[lg.indexOf(r)+1];
     t.appendChild(el('tr',null,[el('td',{text:fd(pd(r.date))}),el('td',{text:num(r.brent,2)}),el('td',{text:num(r.wti,2)}),chg(r.wti-r.brent,2),chg(pv?r.brent-pv.brent:null,2),chg(pv?r.wti-pv.wti:null,2)]))});
+}
+function renderCrChart(){
+  var box=$('crchart');box.innerHTML='';
+  var days=weekdays(crMonth),by={};MAN.futlog.forEach(function(r){by[r.date]=r});
+  var pts=days.map(function(d,i){return by[d]?{i:i,d:d,b:by[d].brent,w:by[d].wti,s:by[d].wti-by[d].brent}:null}).filter(function(x){return x});
+  if(!pts.length)return;
+  var ns='http://www.w3.org/2000/svg',W=900,L=52,R=64,T1=26,H1=190,T2=T1+H1+34,H2=80,H=T2+H2+26;
+  var svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');svg.setAttribute('role','img');
+  svg.setAttribute('aria-label',monthName(crMonth)+' Brent and WTI settlements with the WTI minus Brent spread');
+  function add(tag,a,txt){var e=document.createElementNS(ns,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+  function X(i){return L+(days.length>1?i/(days.length-1):0.5)*(W-L-R)}
+  function scale(vals,steps,top,h){var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),st=steps.filter(function(x){return(hi-lo)/x<=4})[0]||steps[steps.length-1];
+    lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi===lo){hi+=st;lo-=st}
+    return{lo:lo,hi:hi,st:st,y:function(v){return top+(hi-v)/(hi-lo)*h}}}
+  var P=scale(pts.map(function(p){return p.b}).concat(pts.map(function(p){return p.w})),[1,2,5,10,20,50],T1,H1);
+  var S=scale(pts.map(function(p){return p.s}),[0.25,0.5,1,2,5,10],T2,H2);
+  add('text',{x:L,y:14,'font-size':12.5,'font-weight':600,fill:'#16242c'},monthName(crMonth)+': Brent and WTI front-month settlements');
+  add('text',{x:L,y:T2-10,'font-size':12.5,'font-weight':600,fill:'#16242c'},'WTI minus Brent');
+  [[P,2],[S,2]].forEach(function(z){var sc=z[0],dp=sc.st<1?2:0;for(var v=sc.lo;v<=sc.hi+1e-9;v+=sc.st){add('line',{x1:L,x2:W-R,y1:sc.y(v),y2:sc.y(v),stroke:'#e3e7e9'});add('text',{x:L-6,y:sc.y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},(v<0?'-':'')+'$'+num(Math.abs(v),dp))}});
+  days.forEach(function(d,i){add('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':10.5,fill:'#5d6b73'},String(+d.slice(8)))});
+  function line(key,sc,color){
+    if(pts.length>1)add('polyline',{fill:'none',stroke:color,'stroke-width':2,'stroke-linejoin':'round',points:pts.map(function(p){return X(p.i).toFixed(1)+','+sc.y(p[key]).toFixed(1)}).join(' ')});
+    pts.forEach(function(p){var c=add('circle',{cx:X(p.i),cy:sc.y(p[key]),r:3,fill:color,stroke:'#fff','stroke-width':1});var tt=document.createElementNS(ns,'title');tt.textContent=fd(pd(p.d))+': '+(p[key]<0?'-':'')+'$'+num(Math.abs(p[key]),2);c.appendChild(tt)});
+    var last=pts[pts.length-1];add('text',{x:X(last.i)+8,y:sc.y(last[key])+4,'font-size':11.5,'font-weight':600,fill:color},(last[key]<0?'-':'')+'$'+num(Math.abs(last[key]),2));
+  }
+  line('b',P,'#0e4b43');line('w',P,'#c7802a');line('s',S,'#5d6b73');
+  box.appendChild(svg);
 }
 function copyMonth(){
   var by={};MAN.futlog.forEach(function(r){by[r.date]=r});var days=weekdays(crMonth);
