@@ -91,7 +91,7 @@ footer a,.sub a,td a{color:var(--brand)}
 <div class="wrap" style="margin-top:10px"><table class="manual" id="crfut"></table></div>
 
 <h2>Spot prices</h2>
-<p class="sub">Daily closing spot prices republished by EIA. These are physical spot prices, not CME futures settlements, and EIA posts them about one business day late. Products in cts/gal, crude in $/bbl. Low and high are the 30-day range of daily closes, not an intraday trading range.</p>
+<p class="sub">Daily closing spot prices republished by EIA. These are physical spot prices, not CME futures settlements, and EIA posts them about one business day late. Products in cts/gal, crude in $/bbl. Low and high are the 30-day range of daily closes, not an intraday trading range. The Source link on each row opens EIA's own history for that exact series.</p>
 <div class="wrap"><table id="spot"></table></div>
 
 <h2>West Coast differentials</h2>
@@ -101,6 +101,7 @@ footer a,.sub a,td a{color:var(--brand)}
 <h2>Los Angeles spot, last 90 days</h2>
 <div id="chart"></div>
 <div class="legend"><span><i class="sw" style="background:#0e4b43"></i>LA RBOB regular gasoline</span><span><i class="sw" style="background:#c7802a"></i>LA CARB diesel</span><span>Dotted: 10-day average</span><span>cts/gal</span></div>
+<p class="sub" style="margin-top:4px">Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=EER_EPMRR_PF4_Y05LA_DPG&amp;f=D" target="_blank" rel="noopener">EIA, Los Angeles RBOB regular gasoline spot</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=EER_EPD2DC_PF4_Y05LA_DPG&amp;f=D" target="_blank" rel="noopener">EIA, Los Angeles CARB diesel spot</a></p>
 
 <h2>California crude</h2>
 <p class="sub">EIA monthly surveys, plus weekly imports. First purchase prices are what buyers paid at the lease and run about two months behind. EIA has withheld the Midway-Sunset and Kern River field prices since late 2025, so the statewide average is shown. No free daily California posted price remains: Chevron and Plains stopped publishing theirs on January 1, 2025.</p>
@@ -115,7 +116,7 @@ footer a,.sub a,td a{color:var(--brand)}
 <div class="noprint"><button id="c5us" class="ghost" style="padding:4px 12px;font-size:12px">U.S.</button><button id="c5wc" class="ghost" style="padding:4px 12px;font-size:12px;margin-left:-1px">West Coast</button></div>
 </div>
 <div id="c5chart" style="position:relative;margin-top:6px"></div>
-<p class="sub" style="margin-top:2px">Data: U.S. Energy Information Administration, Weekly Petroleum Status Report. Shaded band: lowest to highest level for each week over the previous five years; faint lines are those years.</p>
+<p class="sub" style="margin-top:2px">Data: U.S. Energy Information Administration, Weekly Petroleum Status Report. Shaded band: lowest to highest level for each week over the previous five years; faint lines are those years. Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA, U.S. series</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTP51&amp;f=W" target="_blank" rel="noopener">EIA, West Coast series</a></p>
 </div>
 
 <h2>Retail prices</h2>
@@ -160,10 +161,17 @@ function eia(route,opts){
 }
 /* group rows into series: [{t,v}] oldest first */
 function series(rows,pick){
-  var out=rows.filter(pick).filter(function(r){return r.value!=null&&r.value!==''}).map(function(r){return{t:pd(r.period),v:Number(r.value)}}).filter(function(p){return isFinite(p.v)});
+  var m=rows.filter(pick).filter(function(r){return r.value!=null&&r.value!==''}),cnt={};
+  m.forEach(function(r){var k=r.series||'';cnt[k]=(cnt[k]||0)+1});
+  var sid=Object.keys(cnt).sort(function(x,y){return cnt[y]-cnt[x]})[0]||'';   /* one EIA series only, never a mix */
+  var out=m.filter(function(r){return(r.series||'')===sid}).map(function(r){return{t:pd(r.period),v:Number(r.value)}}).filter(function(p){return isFinite(p.v)});
   out.sort(function(a,b){return a.t-b.t});
-  var seen={};return out.filter(function(p){if(seen[p.t])return false;seen[p.t]=1;return true});
+  var seen={};out=out.filter(function(p){if(seen[p.t])return false;seen[p.t]=1;return true});out.sid=sid;return out;
 }
+/* a table cell linking to EIA's own history page for the series a figure came from */
+function eiaUrl(sid,f){return'https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s='+encodeURIComponent(sid)+'&f='+f}
+function srcTd(sid,f,calc){var td=el('td');if(calc){td.textContent='Calculated';td.className='na';return td}if(!sid){td.textContent='\u2014';td.className='na';return td}
+  td.appendChild(el('a',{href:eiaUrl(sid,f),target:'_blank',rel:'noopener',title:'EIA series '+sid,text:'EIA'}));return td}
 function at(s,t){for(var i=s.length-1;i>=0;i--)if(s[i].t<=t)return s[i];return null}
 function stats(s){
   if(!s||!s.length)return null;var L=s[s.length-1],P=s.length>1?s[s.length-2]:null,W=at(s,L.t-7*DAY),M=at(s,L.t-30*DAY);
@@ -195,18 +203,19 @@ function buildSpot(rows){
   });
 }
 function renderSpot(){
-  var t=$('spot');head(t,['Location / product','Date','Latest','Change','Week ago','Month ago','30-day low','30-day high']);
+  var t=$('spot');head(t,['Location / product','Date','Latest','Change','Week ago','Month ago','30-day low','30-day high','Source']);
   var g='',latest=0;
   SPOT.forEach(function(d){
-    if(d.g!==g){g=d.g;grp(t,g,8)}
+    if(d.g!==g){g=d.g;grp(t,g,9)}
     var st=stats(D.spot[d.k]),tr=el('tr');tr.appendChild(el('td',{text:d.n}));
-    if(!st){tr.appendChild(el('td',{colspan:7,cls:'na',text:'No data returned'}));t.appendChild(tr);return}
+    if(!st){tr.appendChild(el('td',{colspan:8,cls:'na',text:'No data returned'}));t.appendChild(tr);return}
     latest=Math.max(latest,st.last.t);
     tr.appendChild(el('td',{text:fd(st.last.t)}));tr.appendChild(el('td',{text:num(st.last.v,2)}));
     tr.appendChild(chg(st.prev?st.last.v-st.prev.v:null,2));
     tr.appendChild(el('td',{text:st.week&&st.week!==st.last?num(st.week.v,2):'—'}));
     tr.appendChild(el('td',{text:st.month&&st.month!==st.last?num(st.month.v,2):'—'}));
     tr.appendChild(el('td',{text:st.n>1?num(st.lo,2):'—'}));tr.appendChild(el('td',{text:st.n>1?num(st.hi,2):'—'}));
+    tr.appendChild(srcTd(d.id,'D'));
     t.appendChild(tr);
   });
   if(isFinite(parseFloat(MAN.ans.v)))t.appendChild(el('tr',null,[el('td',{text:'Alaska North Slope, West Coast (entered by hand)'}),el('td',{text:MAN.ans.date?fd(pd(MAN.ans.date)):'—'}),el('td',{text:num(+MAN.ans.v,2)}),el('td',{colspan:5,cls:'na',text:'—'})]));
@@ -315,14 +324,14 @@ function renderManual(){}
 function last(k){var s=D.spot[k];return s&&s.length?s[s.length-1]:null}
 function spread(a,b){var A=D.spot[a]||[],B={};(D.spot[b]||[]).forEach(function(p){B[p.t]=p.v});return A.filter(function(p){return B[p.t]!=null}).map(function(p){return{t:p.t,v:p.v-B[p.t]}})}
 function renderDiff(){
-  var t=$('diff');head(t,['Los Angeles product','Reference','Date','Differential','Change','Week ago','Month ago']);
+  var t=$('diff');head(t,['Los Angeles product','Reference','Date','Differential','Change','Week ago','Month ago','Source']);
   [['la_gas','ny_gas','RBOB regular gasoline','NY Harbor conventional gasoline spot'],['la_gas','gc_gas','RBOB regular gasoline','Gulf Coast conventional gasoline spot'],
    ['la_dsl','ny_dsl','CARB diesel','NY Harbor ULSD spot'],['la_dsl','gc_dsl','CARB diesel','Gulf Coast ULSD spot']].forEach(function(x){
     var st=stats(spread(x[0],x[1])),tr=el('tr',null,[el('td',{text:x[2]}),el('td',{cls:'l',text:x[3]})]);
     if(!st){tr.appendChild(el('td',{colspan:5,cls:'na',text:'Needs two or more days of data for both markets'}))}
     else{tr.appendChild(el('td',{text:fd(st.last.t)}));tr.appendChild(chg(st.last.v,2));tr.appendChild(chg(st.prev?st.last.v-st.prev.v:null,2));
       tr.appendChild(st.week&&st.week!==st.last?chg(st.week.v,2):el('td',{text:'—'}));tr.appendChild(st.month&&st.month!==st.last?chg(st.month.v,2):el('td',{text:'—'}))}
-    t.appendChild(tr);
+    tr.appendChild(srcTd(null,null,true));t.appendChild(tr);
   });
 }
 
@@ -367,15 +376,16 @@ function renderChart(){
 var STK=[], RET=[];
 function weeklyRow(t,label,s,dp,o){o=o||{};var f=o.month?fm:fd;
   var tr=el('tr',null,[el('td',{text:label})]);
-  if(!s.length){tr.appendChild(el('td',{colspan:5,cls:'na',text:'No data returned'}));t.appendChild(tr);return null}
+  if(!s.length){tr.appendChild(el('td',{colspan:6,cls:'na',text:'No data returned'}));t.appendChild(tr);return null}
   var L=s[s.length-1],P=s.length>1?s[s.length-2]:null,Yr=at(s,L.t-360*DAY);if(Yr&&L.t-Yr.t>380*DAY)Yr=null;
   tr.appendChild(el('td',{text:f(L.t)}));tr.appendChild(el('td',{text:num(L.v,dp)}));tr.appendChild(chg(P?L.v-P.v:null,dp));
   tr.appendChild(el('td',{text:Yr?num(Yr.v,dp):'—'}));
   var pc=o.noPct?chg(Yr?L.v-Yr.v:null,dp):chg(Yr&&Yr.v?(L.v/Yr.v-1)*100:null,1);if(!o.noPct&&pc.textContent!=='—')pc.textContent+='%';tr.appendChild(pc);
+  tr.appendChild(srcTd(s.sid,o.month?'M':'W',o.calc));
   t.appendChild(tr);return{L:L,P:P};
 }
 function renderStocks(rows,util){
-  var t=$('stocks');head(t,['Item','Week ending','Latest','Week change','Year ago','Year change']);STK=[];
+  var t=$('stocks');head(t,['Item','Week ending','Latest','Week change','Year ago','Year change','Source']);STK=[];
   [['EPM0','Total motor gasoline stocks',['SAE']],['EPD0','Distillate fuel oil stocks',['SAE']],['EPJK','Kerosene-type jet fuel stocks',['SAE']],['EPC0','Commercial crude oil stocks',['SAX','SAE']]].forEach(function(x){
     var s=[];x[2].some(function(pr){s=series(rows,function(r){return r.product===x[0]&&r.process===pr});return s.length});
     var r=weeklyRow(t,x[1],s,0);if(r)STK.push({n:x[1],r:r});
@@ -384,7 +394,7 @@ function renderStocks(rows,util){
 }
 var CR=null;
 function renderCrude(res){
-  var t=$('crude');head(t,['Item','Period','Latest','Change','Year ago','Year change']);CR=null;
+  var t=$('crude');head(t,['Item','Period','Latest','Change','Year ago','Year change','Source']);CR=null;
   function rows(k){return Array.isArray(res[k])?res[k]:[]}
   function d(re){return function(r){return re.test(r['series-description']||'')}}
   function pick(k,a,b){var s=series(rows(k),a);return s.length||!b?s:series(rows(k),b)}
@@ -392,24 +402,24 @@ function renderCrude(res){
   var ms=pick('fp2',d(/midway/i)),kr=pick('fp2',d(/kern river/i)),ca=pick('fp1',function(r){return r.duoarea==='SCA'},d(/california/i));
   var wti=pick('spt',function(r){return r.series==='RWTC'}),br=pick('spt',function(r){return r.series==='RBRTE'});
   var rac=pick('rac',function(r){return r.duoarea==='R50'&&/composite/i.test(r['series-description']||'')},function(r){return r.duoarea==='R50'});
-  var M={month:1},N={month:1,noPct:1};
-  grp(t,'Prices ($/bbl, monthly average)',6);
+  var M={month:1},N={month:1,noPct:1,calc:1};
+  grp(t,'Prices ($/bbl, monthly average)',7);
   var ans=pick('fp2',d(/alaska north slope/i));
   var a=weeklyRow(t,'California average first purchase price',ca,2,M);
   var b=weeklyRow(t,'California average minus WTI spot',minus(ca,wti),2,N);
   weeklyRow(t,'California average minus Brent spot',minus(ca,br),2,N);
   weeklyRow(t,'Alaska North Slope first purchase price',ans,2,M);
   weeklyRow(t,'West Coast (PADD 5) refiner acquisition cost, composite',rac,2,M);
-  grp(t,'Volumes (thousand b/d)',6);
+  grp(t,'Volumes (thousand b/d)',7);
   weeklyRow(t,'California crude oil production, monthly',pick('prod',function(r){return /\/D$/i.test(r.units||'')},function(r){return /2$/.test(r.series||'')}),0,M);
   weeklyRow(t,'West Coast (PADD 5) crude oil imports, weekly',pick('imp',function(r){return r.process==='IM0'},d(/imports/i)),0);
   if(a)CR={ms:a.L,sp:b?b.L:null};
 }
 function renderRetail(rows){
-  var t=$('retail');head(t,['Area','Week of','Latest','Week change','Year ago','Year change']);
+  var t=$('retail');head(t,['Area','Week of','Latest','Week change','Year ago','Year change','Source']);
   [['Regular gasoline','EPMR',[['Y05LA','Los Angeles'],['Y05SF','San Francisco'],['Y48SE','Seattle'],['SCA','California'],['R50','West Coast (PADD 5)'],['NUS','U.S. average']]],
    ['On-highway diesel','EPD2D',[['SCA','California'],['R50','West Coast (PADD 5)'],['NUS','U.S. average']]]].forEach(function(g){
-    grp(t,g[0],6);g[2].forEach(function(a){weeklyRow(t,a[1],series(rows,function(r){return r.duoarea===a[0]&&r.product===g[1]}),3)});
+    grp(t,g[0],7);g[2].forEach(function(a){weeklyRow(t,a[1],series(rows,function(r){return r.duoarea===a[0]&&r.product===g[1]}),3)});
   });
 }
 
@@ -502,7 +512,7 @@ function section(id,cols,msg){var t=$(id);head(t,cols);t.appendChild(el('tr',nul
 function load(){
   var key=$('key').value.trim();if(!PRE){if(!key){setStatus('Enter an EIA API key to load current data.',true);return}
   store('wcfb_key',key);setStatus('Loading from EIA…')}
-  var wk=['Item','Week ending','Latest','Week change','Year ago','Year change'];
+  var wk=['Item','Week ending','Latest','Week change','Year ago','Year change','Source'];
   var pSpot=src('spot','petroleum/pri/spt',{freq:'daily',days:135}).then(function(r){buildSpot(r);D.snapshot=false});
   var pUtil=src('util','petroleum/pnp/wiup',{freq:'weekly',days:420,facets:{duoarea:['R50']}}).catch(function(){return null});
   var pStk=Promise.all([src('stocks','petroleum/stoc/wstk',{freq:'weekly',days:420,facets:{duoarea:['R50'],product:['EPM0','EPD0','EPJK','EPC0']}}),pUtil]).then(function(a){renderStocks(a[0],a[1])}).catch(function(e){STK=[];section('stocks',wk,'Could not load: '+e.message)});
@@ -520,8 +530,8 @@ $('load').addEventListener('click',load);$('print').addEventListener('click',fun
 $('c5us').addEventListener('click',function(){C5.area='NUS';renderC5()});$('c5wc').addEventListener('click',function(){C5.area='R50';renderC5()});
 $('crmonth').addEventListener('change',function(){crMonth=this.value;renderCrFut()});
 $('key').addEventListener('keydown',function(e){if(e.key==='Enter')load()});
-var wkc=['Item','Week ending','Latest','Week change','Year ago','Year change'];
-section('crude',['Item','Period','Latest','Change','Year ago','Year change'],'Loads with an EIA key');section('stocks',wkc,'Loads with an EIA key');section('retail',wkc,'Loads with an EIA key');
+var wkc=['Item','Week ending','Latest','Week change','Year ago','Year change','Source'];
+section('crude',['Item','Period','Latest','Change','Year ago','Year change','Source'],'Loads with an EIA key');section('stocks',wkc,'Loads with an EIA key');section('retail',wkc,'Loads with an EIA key');
 snapshot();renderAll();
 var OPEN=store('wcfb_open')||{};
 ['dhl','cmtmore'].forEach(function(id){var d=$(id);d.open=!!OPEN[id];d.addEventListener('toggle',function(){OPEN[id]=d.open;store('wcfb_open',OPEN)})});
