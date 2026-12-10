@@ -19,6 +19,8 @@ QUERIES = {
     "sptm":   ("petroleum/pri/spt",  "monthly", 800, {"series": ["RWTC", "RBRTE"]}),
     "prod":   ("petroleum/crd/crpdn", "monthly", 800, {"duoarea": ["SCA"]}),
     "imp":    ("petroleum/move/wkly", "weekly", 420, {"duoarea": ["R50-Z00"], "product": ["EPC0"]}),
+    # six years of commercial crude stocks, U.S. and West Coast, for the five-year-range chart
+    "crude5": ("petroleum/stoc/wstk", "weekly", 2250, {"duoarea": ["NUS", "R50"], "product": ["EPC0"], "process": ["SAX"]}),
 }
 
 
