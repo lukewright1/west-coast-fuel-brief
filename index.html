@@ -245,7 +245,7 @@ function renderCrChart(){
   [[P,2],[S,2]].forEach(function(z){var sc=z[0],dp=sc.st<1?2:0;for(var v=sc.lo;v<=sc.hi+1e-9;v+=sc.st){add('line',{x1:L,x2:W-R,y1:sc.y(v),y2:sc.y(v),stroke:'#e3e7e9'});add('text',{x:L-6,y:sc.y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},(v<0?'-':'')+'$'+num(Math.abs(v),dp))}});
   days.forEach(function(d,i){add('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':10.5,fill:'#5d6b73'},String(+d.slice(8)))});
   function line(key,sc,color){
-    if(pts.length>1)add('polyline',{fill:'none',stroke:color,'stroke-width':2,'stroke-linejoin':'round',points:pts.map(function(p){return X(p.i).toFixed(1)+','+sc.y(p[key]).toFixed(1)}).join(' ')});
+    if(pts.length>1)add('path',{fill:'none',stroke:color,'stroke-width':2,'stroke-linecap':'round',d:smoothPath(pts.map(function(p){return[X(p.i),sc.y(p[key])]}))});
     pts.forEach(function(p){var c=add('circle',{cx:X(p.i),cy:sc.y(p[key]),r:3,fill:color,stroke:'#fff','stroke-width':1});var tt=document.createElementNS(ns,'title');tt.textContent=fd(pd(p.d))+': '+(p[key]<0?'-':'')+'$'+num(Math.abs(p[key]),2);c.appendChild(tt)});
     var last=pts[pts.length-1];add('text',{x:X(last.i)+8,y:sc.y(last[key])+4,'font-size':11.5,'font-weight':600,fill:color},(last[key]<0?'-':'')+'$'+num(Math.abs(last[key]),2));
   }
@@ -283,6 +283,18 @@ function renderDiff(){
 }
 
 /* ---------- chart ---------- */
+/* smooth curve through every point; monotone, so it never rises above or dips below the actual values */
+function smoothPath(p){
+  var n=p.length;if(n<2)return'';if(n===2)return'M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1)+'L'+p[1][0].toFixed(1)+','+p[1][1].toFixed(1);
+  var dx=[],sl=[],m=[],i;
+  for(i=0;i<n-1;i++){dx[i]=p[i+1][0]-p[i][0];sl[i]=(p[i+1][1]-p[i][1])/dx[i]}
+  m[0]=sl[0];m[n-1]=sl[n-2];
+  for(i=1;i<n-1;i++)m[i]=sl[i-1]*sl[i]<=0?0:(sl[i-1]+sl[i])/2;
+  for(i=0;i<n-1;i++){if(sl[i]===0){m[i]=0;m[i+1]=0;continue}var a=m[i]/sl[i],b=m[i+1]/sl[i],h=a*a+b*b;if(h>9){var t=3/Math.sqrt(h);m[i]=t*a*sl[i];m[i+1]=t*b*sl[i]}}
+  var d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1);
+  for(i=0;i<n-1;i++)d+='C'+(p[i][0]+dx[i]/3).toFixed(1)+','+(p[i][1]+m[i]*dx[i]/3).toFixed(1)+' '+(p[i+1][0]-dx[i]/3).toFixed(1)+','+(p[i+1][1]-m[i+1]*dx[i]/3).toFixed(1)+' '+p[i+1][0].toFixed(1)+','+p[i+1][1].toFixed(1);
+  return d;
+}
 function renderChart(){
   var box=$('chart');box.innerHTML='';
   var A=D.spot.la_gas||[],B=D.spot.la_dsl||[],all=A.concat(B);
@@ -297,7 +309,7 @@ function renderChart(){
   function add(tag,a,txt){var e=document.createElementNS(ns,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e)}
   for(var v=lo;v<=hi+1e-9;v+=step){add('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#e3e7e9'});add('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},num(v,0))}
   for(var i=0;i<=3;i++){var tt=t0+(t1-t0)*i/3;add('text',{x:X(tt),y:H-6,'text-anchor':i===0?'start':i===3?'end':'middle','font-size':11,fill:'#5d6b73'},fd(tt))}
-  [[A,'#0e4b43'],[B,'#c7802a']].forEach(function(s){if(s[0].length>1)add('polyline',{fill:'none',stroke:s[1],'stroke-width':2,points:s[0].map(function(p){return X(p.t).toFixed(1)+','+Y(p.v).toFixed(1)}).join(' ')})});
+  [[A,'#0e4b43'],[B,'#c7802a']].forEach(function(s){if(s[0].length>1)add('path',{fill:'none',stroke:s[1],'stroke-width':2,'stroke-linecap':'round',d:smoothPath(s[0].map(function(p){return[X(p.t),Y(p.v)]}))})});
   box.appendChild(svg);
 }
 
