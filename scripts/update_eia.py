@@ -38,7 +38,8 @@ def fetch(route, freq, days, facets):
         raise RuntimeError("HTTP %s: %s" % (e.code, detail.replace(KEY, "***")))
     if "response" not in body or "data" not in body["response"]:
         raise RuntimeError(str(body.get("error", "no data returned"))[:300])
-    return [{k: row[k] for k in KEEP if k in row} for row in body["response"]["data"]]
+    # EIA sends null where a figure is withheld; drop those rows
+    return [{k: row[k] for k in KEEP if k in row} for row in body["response"]["data"] if row.get("value") not in (None, "")]
 
 
 def main():

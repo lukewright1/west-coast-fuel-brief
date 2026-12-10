@@ -107,7 +107,7 @@ footer a,.sub a,td a{color:var(--brand)}
 </div>
 
 <h2>California crude</h2>
-<p class="sub">EIA monthly surveys, plus weekly imports. First purchase prices are what buyers paid at the lease and run about two months behind. No free daily California posted price remains: Chevron and Plains stopped publishing theirs on January 1, 2025.</p>
+<p class="sub">EIA monthly surveys, plus weekly imports. First purchase prices are what buyers paid at the lease and run about two months behind. EIA has withheld the Midway-Sunset and Kern River field prices since late 2025, so the statewide average is shown. No free daily California posted price remains: Chevron and Plains stopped publishing theirs on January 1, 2025.</p>
 <div class="wrap"><table id="crude"></table></div>
 
 <h2>West Coast (PADD 5) supply</h2>
@@ -156,7 +156,7 @@ function eia(route,opts){
 }
 /* group rows into series: [{t,v}] oldest first */
 function series(rows,pick){
-  var out=rows.filter(pick).map(function(r){return{t:pd(r.period),v:Number(r.value)}}).filter(function(p){return isFinite(p.v)});
+  var out=rows.filter(pick).filter(function(r){return r.value!=null&&r.value!==''}).map(function(r){return{t:pd(r.period),v:Number(r.value)}}).filter(function(p){return isFinite(p.v)});
   out.sort(function(a,b){return a.t-b.t});
   var seen={};return out.filter(function(p){if(seen[p.t])return false;seen[p.t]=1;return true});
 }
@@ -355,11 +355,11 @@ function renderCrude(res){
   var rac=pick('rac',function(r){return r.duoarea==='R50'&&/composite/i.test(r['series-description']||'')},function(r){return r.duoarea==='R50'});
   var M={month:1},N={month:1,noPct:1};
   grp(t,'Prices ($/bbl, monthly average)',6);
-  var a=weeklyRow(t,'Midway-Sunset first purchase price',ms,2,M);
-  var b=weeklyRow(t,'Midway-Sunset minus WTI spot',minus(ms,wti),2,N);
-  weeklyRow(t,'Midway-Sunset minus Brent spot',minus(ms,br),2,N);
-  weeklyRow(t,'Kern River first purchase price',kr,2,M);
-  weeklyRow(t,'California average first purchase price',ca,2,M);
+  var ans=pick('fp2',d(/alaska north slope/i));
+  var a=weeklyRow(t,'California average first purchase price',ca,2,M);
+  var b=weeklyRow(t,'California average minus WTI spot',minus(ca,wti),2,N);
+  weeklyRow(t,'California average minus Brent spot',minus(ca,br),2,N);
+  weeklyRow(t,'Alaska North Slope first purchase price',ans,2,M);
   weeklyRow(t,'West Coast (PADD 5) refiner acquisition cost, composite',rac,2,M);
   grp(t,'Volumes (thousand b/d)',6);
   weeklyRow(t,'California crude oil production, monthly',pick('prod',function(r){return /\/D$/i.test(r.units||'')},function(r){return /2$/.test(r.series||'')}),0,M);
@@ -395,7 +395,7 @@ function renderHL(){
   var w=stats(D.spot.wti);if(w)out.push('WTI spot at Cushing (EIA) was $'+num(w.last.v,2)+'/bbl on '+fd(w.last.t)+(w.prev?', '+dir(w.last.v-w.prev.v,'',2).replace(/(up|down) /,'$1 $')+' on the day':'')+'.');
   var av=vsSpot('wti','WTI');if(isFinite(parseFloat(MAN.ans.v))&&MAN.ans.date)out.push('Alaska North Slope crude delivered to the West Coast was $'+num(+MAN.ans.v,2)+'/bbl on '+fd(pd(MAN.ans.date))+(av&&av.same?', $'+num(Math.abs(av.d),2)+(av.d>=0?' above':' below')+' WTI spot the same day':'')+'.');
   var ci=parseFloat(MAN.cec.cur.inputs),cp=parseFloat(MAN.cec.prev.inputs);if(isFinite(ci)&&MAN.cec.date)out.push('California refinery crude inputs were '+num(ci,0)+' in the CEC report for the week ending '+fd(pd(MAN.cec.date))+(isFinite(cp)?', '+dir(ci-cp,'',0)+' on the week':'')+' (units as published by CEC).');
-  if(CR)out.push('Midway-Sunset crude averaged $'+num(CR.ms.v,2)+'/bbl at the lease in '+fm(CR.ms.t)+(CR.sp&&CR.sp.t===CR.ms.t?', $'+num(Math.abs(CR.sp.v),2)+(CR.sp.v>=0?' above':' below')+' the WTI spot average for the month':'')+' (EIA first purchase price).');
+  if(CR)out.push('California crude averaged $'+num(CR.ms.v,2)+'/bbl at the lease in '+fm(CR.ms.t)+(CR.sp&&CR.sp.t===CR.ms.t?', $'+num(Math.abs(CR.sp.v),2)+(CR.sp.v>=0?' above':' below')+' the WTI spot average for the month':'')+' (EIA first purchase price).');
   STK.slice(0,2).forEach(function(k){if(k.r.P)out.push('West Coast '+k.n.toLowerCase()+' were '+num(k.r.L.v/1000,1)+' million bbl in the week ending '+fd(k.r.L.t)+', '+dir(k.r.L.v-k.r.P.v,' thousand bbl',0)+' on the week.')});
   if(MAN.lcfs.v)out.push('LCFS credits averaged $'+num(+MAN.lcfs.v,2)+'/MT in CARB’s report for the week ending '+(MAN.lcfs.date?fd(pd(MAN.lcfs.date)):'(no date)')+'. The last Cap-and-Invest auction'+(MAN.cca.date?' ('+fd(pd(MAN.cca.date))+')':'')+' settled at $'+num(+MAN.cca.v,2)+'/MT.');
   var r4=parseFloat(MAN.rin.d4),r6=parseFloat(MAN.rin.d6);if(isFinite(r4)&&isFinite(r6))out.push('D4 RINs averaged $'+num(r4,2)+' and D6 RINs $'+num(r6,2)+' in EPA data for the week ending '+(MAN.rin.date?fd(pd(MAN.rin.date)):'(no date)')+'.');
