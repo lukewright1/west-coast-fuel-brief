@@ -21,6 +21,9 @@ jobs:
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: python scripts/update_eia.py
+      - name: Fill in Brent and WTI closes (unverified until confirmed from CME)
+        continue-on-error: true
+        run: python scripts/update_settlements.py
       - name: Commit the refreshed data
         run: |
           git config user.name "github-actions[bot]"
