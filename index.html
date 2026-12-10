@@ -447,16 +447,16 @@ function renderC5(){
   function add(tag,a,txt){var e=document.createElementNS(ns,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
   function X(d){return L+d/365*(W-L-R)}function Y(v){return T+(hi-v)/(hi-lo)*(H-T-B)}
   for(var v=lo;v<=hi+1e-9;v+=st){add('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#eef1f2'});add('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},num(v,0))}
-  ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach(function(m,i){add('text',{x:X((Date.UTC(yr,i,1)-Date.UTC(yr,0,1))/DAY),y:H-8,'font-size':11,fill:'#5d6b73'},m)});
+  ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach(function(m,i){add('text',{x:X((Date.UTC(yr,i,1)-Date.UTC(yr,0,1))/DAY),y:H-8,'font-size':11,fill:'#5d6b73'},i?m:m+' '+yr)});
   if(prevYears.length){
     add('path',{fill:'#5d6b73','fill-opacity':.12,stroke:'none',d:poly(band.map(function(b){return[X(b.d),Y(b.hi)]}))+'L'+poly(band.slice().reverse().map(function(b){return[X(b.d),Y(b.lo)]})).slice(1)+'Z'});
     prevYears.forEach(function(y){add('path',{fill:'none',stroke:'#5d6b73','stroke-opacity':.28,'stroke-width':1,'stroke-linejoin':'round',d:poly(grid.map(function(g){return[X(g),Y(atDay(byYear[y],g))]}))})});
-    var mid=band[Math.round(band.length*.74)];add('text',{x:X(mid.d),y:Y(mid.hi)-8,'text-anchor':'middle','font-size':11,fill:'#5d6b73'},'previous five-year range');
+    var mid=band[Math.round(band.length*.74)];add('text',{x:X(mid.d),y:Y(mid.hi)-8,'text-anchor':'middle','font-size':11,fill:'#5d6b73'},'previous five-year range ('+prevYears[0]+'\u2013'+prevYears[prevYears.length-1]+')');
   }
   var guide=add('line',{x1:0,x2:0,y1:T,y2:H-B,stroke:'#b9c2c6','stroke-width':1,visibility:'hidden'});
   if(cur.length>1)add('path',{fill:'none',stroke:'#12324a','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round',d:smoothPath(cur.map(function(p){return[X(p.d),Y(p.v)]}))});
   var e=cur[cur.length-1];if(e){add('circle',{cx:X(e.d),cy:Y(e.v),r:5,fill:'#12324a',stroke:'#fff','stroke-width':2});
-    add('text',{x:X(e.d)+12,y:Y(e.v)+2,'font-size':15,'font-weight':700,fill:'#16242c'},num(e.v,1));add('text',{x:X(e.d)+12,y:Y(e.v)+17,'font-size':11,fill:'#5d6b73'},fd(e.t).replace(/, \d{4}$/,''))}
+    add('text',{x:X(e.d)+12,y:Y(e.v)+2,'font-size':15,'font-weight':700,fill:'#16242c'},num(e.v,1));add('text',{x:X(e.d)+12,y:Y(e.v)+17,'font-size':11,fill:'#5d6b73'},fd(e.t))}
   var tip=el('div',{id:'c5tip'});tip.style.cssText='position:absolute;top:4px;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(22,36,44,.12);padding:7px 10px;font-size:12px;line-height:1.55;white-space:nowrap;display:none;border-radius:4px;z-index:2';box.appendChild(tip);
   cur.forEach(function(p,i){var x0=i?(X(cur[i-1].d)+X(p.d))/2:L,x1=i<cur.length-1?(X(p.d)+X(cur[i+1].d))/2:X(p.d)+10,b=band.reduce(function(a,q){return Math.abs(q.d-p.d)<Math.abs(a.d-p.d)?q:a},band[0]);
     var z=add('rect',{x:x0,y:T,width:Math.max(x1-x0,2),height:H-T-B,fill:'transparent'});
