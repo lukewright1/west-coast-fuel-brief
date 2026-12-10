@@ -22,6 +22,7 @@ details:not([open])>summary.h{margin-bottom:0}
 .bar input{font:inherit;padding:6px 8px;border:1px solid #b9c2c6;min-width:260px;flex:1}
 button{font:inherit;padding:6px 14px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
 button.ghost{background:#fff;color:var(--brand)}
+a.xl{display:inline-block;font:inherit;padding:6px 14px;border:1px solid var(--brand);color:var(--brand);text-decoration:none;cursor:pointer}
 .notice{background:var(--warnbg);border-left:4px solid var(--accent);padding:8px 12px;margin:12px 0 0;font-size:12px;color:#4a3a12}
 .err{color:#8c1d1d;font-size:12px;padding:6px 0}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -73,8 +74,7 @@ footer a,.sub a,td a{color:var(--brand)}
 <h2>Brent and WTI crude futures: daily settlements</h2>
 <p class="sub">Front-month settlements from CME Group's <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI</a> settlement pages: the first contract month listed on each trade date. Days marked CME were read from those pages. Days marked Unverified are closes from a free quote site, shown as hollow points, and are replaced once the CME figure is read. Each recent row links to CME's page for that trade date; CME keeps only the five most recent dates.</p>
 <p class="sub" id="crsrc"></p>
-<p class="noprint" style="margin:10px 0 6px"><label for="crmonth">Month </label><select id="crmonth" style="font:inherit;padding:4px 6px"></select> <button id="crcopy" class="ghost">Copy month for Excel</button> <span id="crmsg" class="sub"></span></p>
-<textarea id="crtext" class="noprint" style="display:none;width:100%;height:60px;font:inherit"></textarea>
+<p class="noprint" style="margin:10px 0 6px"><label for="crmonth">Month </label><select id="crmonth" style="font:inherit;padding:4px 6px"></select> <a id="crxl" class="xl" download>Download Excel</a></p>
 <div id="crchart"></div>
 <div class="legend"><span><i class="sw" style="background:#0e4b43"></i>Brent</span><span><i class="sw" style="background:#c7802a"></i>WTI</span><span><i class="sw" style="background:#5d6b73;opacity:.3;height:10px"></i>Shaded gap: WTI minus Brent</span><span>$/bbl</span></div>
 <div class="wrap" style="margin-top:10px"><table class="manual" id="crfut"></table></div>
@@ -218,6 +218,7 @@ function renderCrFut(){
   if(months.indexOf(crMonth)<0)crMonth=lg[0]?lg[0].date.slice(0,7):nowM;
   var sel=$('crmonth');sel.innerHTML='';months.forEach(function(m){var o=el('option',{value:m,text:monthName(m)});if(m===crMonth)o.selected=true;sel.appendChild(o)});
   head(t,['Settlement date','Brent ($/bbl)','WTI ($/bbl)','WTI minus Brent','Brent change','WTI change','Source','Check on CME']);
+  var xn='Monthly Pricing - '+monthName(crMonth)+'.xlsx';$('crxl').href='exports/'+encodeURIComponent(xn);$('crxl').setAttribute('download',xn);
   renderCrChart();
   var a=mtd(crMonth);
   if(a){var ar=el('tr',null,[el('td',{text:monthName(crMonth)+' average to date ('+a.n+(a.n===1?' day':' days')+(a.u?', '+a.u+' unverified':'')+')'}),el('td',{text:num(a.brent,2)}),el('td',{text:num(a.wti,2)}),chg(a.wti-a.brent,2),el('td',{colspan:4,text:''})]);ar.style.fontWeight='600';t.appendChild(ar)}
@@ -260,13 +261,6 @@ function renderCrChart(){
     add('text',{x:X(p.i)+(k===0?4:0),y:(P.y(p.b)+P.y(p.w))/2+4,'text-anchor':k===0?'start':'middle','font-size':last?12:10.5,'font-weight':last?700:400,fill:'#16242c'},(p.s<0?'-':'+')+num(Math.abs(p.s),2))});
   line('b',P,'#0e4b43');line('w',P,'#c7802a');
   box.appendChild(svg);
-}
-function copyMonth(){
-  var by={};MAN.futlog.forEach(function(r){by[r.date]=r});var days=weekdays(crMonth);
-  var txt=['brent','wti'].map(function(k){return days.map(function(dd){return by[dd]?by[dd][k].toFixed(2):''}).join('\t')}).join('\n');
-  var done=function(){$('crmsg').textContent='Copied. In the spreadsheet, click cell C3 and paste: Brent fills row 3, WTI row 4, one column per weekday.'};
-  var fb=function(){var ta=$('crtext');ta.style.display='block';ta.value=txt;ta.select();$('crmsg').textContent='Copy the highlighted text, then paste at cell C3.'};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
 }
 /* hand-entry sections were removed: blank their values so nothing typed earlier in this browser shows */
 MAN.fut={};MAN.lcfs={};MAN.cca={};MAN.rin={};MAN.ans={};MAN.cec={cur:{},prev:{}};
@@ -433,7 +427,7 @@ function load(){
 
 $('rptDate').textContent=fd(Date.now()-new Date().getTimezoneOffset()*6e4,true);
 $('load').addEventListener('click',load);$('print').addEventListener('click',function(){window.print()});
-$('crmonth').addEventListener('change',function(){crMonth=this.value;renderCrFut()});$('crcopy').addEventListener('click',copyMonth);
+$('crmonth').addEventListener('change',function(){crMonth=this.value;renderCrFut()});
 $('key').addEventListener('keydown',function(e){if(e.key==='Enter')load()});
 var wkc=['Item','Week ending','Latest','Week change','Year ago','Year change'];
 section('crude',['Item','Period','Latest','Change','Year ago','Year change'],'Loads with an EIA key');section('stocks',wkc,'Loads with an EIA key');section('retail',wkc,'Loads with an EIA key');
