@@ -1,41 +1,48 @@
 {
  "updated": "2026-12-09",
- "source": "CME Group front-month settlements, read from the CME settlement pages",
+ "source": "CME Group settlement pages where marked cme; free quote-site closes where marked unverified",
  "settlements": [
   {
    "date": "2026-12-01",
    "brent": 95.44,
-   "wti": 86.41
+   "wti": 86.41,
+   "source": "cme"
   },
   {
    "date": "2026-12-02",
    "brent": 95.33,
-   "wti": 86.99
+   "wti": 86.99,
+   "source": "cme"
   },
   {
    "date": "2026-12-03",
    "brent": 92.94,
-   "wti": 84.36
+   "wti": 84.36,
+   "source": "cme"
   },
   {
    "date": "2026-12-04",
    "brent": 91.63,
-   "wti": 83.15
+   "wti": 83.15,
+   "source": "cme"
   },
   {
    "date": "2026-12-07",
    "brent": 89.89,
-   "wti": 81.59
+   "wti": 81.59,
+   "source": "cme"
   },
   {
    "date": "2026-12-08",
    "brent": 90.75,
-   "wti": 82.29
+   "wti": 82.29,
+   "source": "cme"
   },
   {
    "date": "2026-12-09",
    "brent": 89.7,
-   "wti": 82.01
+   "wti": 82.01,
+   "source": "cme"
   }
  ]
 }
