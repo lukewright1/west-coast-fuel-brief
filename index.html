@@ -76,7 +76,7 @@ footer a,.sub a,td a{color:var(--brand)}
 <p class="noprint" style="margin:10px 0 6px"><label for="crmonth">Month </label><select id="crmonth" style="font:inherit;padding:4px 6px"></select> <button id="crcopy" class="ghost">Copy month for Excel</button> <span id="crmsg" class="sub"></span></p>
 <textarea id="crtext" class="noprint" style="display:none;width:100%;height:60px;font:inherit"></textarea>
 <div id="crchart"></div>
-<div class="legend"><span><i class="sw" style="background:#0e4b43"></i>Brent</span><span><i class="sw" style="background:#c7802a"></i>WTI</span><span><i class="sw" style="background:#5d6b73"></i>WTI minus Brent (lower panel)</span><span>$/bbl</span></div>
+<div class="legend"><span><i class="sw" style="background:#0e4b43"></i>Brent</span><span><i class="sw" style="background:#c7802a"></i>WTI</span><span><i class="sw" style="background:#5d6b73;opacity:.3;height:10px"></i>Shaded gap: WTI minus Brent</span><span>$/bbl</span></div>
 <div class="wrap" style="margin-top:10px"><table class="manual" id="crfut"></table></div>
 
 <h2>Spot prices</h2>
@@ -235,7 +235,7 @@ function renderCrChart(){
   var days=weekdays(crMonth),by={};MAN.futlog.forEach(function(r){by[r.date]=r});
   var pts=days.map(function(d,i){return by[d]?{i:i,d:d,b:by[d].brent,w:by[d].wti,s:by[d].wti-by[d].brent}:null}).filter(function(x){return x});
   if(!pts.length)return;
-  var ns='http://www.w3.org/2000/svg',W=900,L=52,R=64,T1=26,H1=190,T2=T1+H1+34,H2=80,H=T2+H2+26;
+  var ns='http://www.w3.org/2000/svg',W=900,L=52,R=64,T1=26,H1=250,H=T1+H1+26;
   var svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');svg.setAttribute('role','img');
   svg.setAttribute('aria-label',monthName(crMonth)+' Brent and WTI settlements with the WTI minus Brent spread');
   function add(tag,a,txt){var e=document.createElementNS(ns,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
@@ -244,17 +244,21 @@ function renderCrChart(){
     lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi===lo){hi+=st;lo-=st}
     return{lo:lo,hi:hi,st:st,y:function(v){return top+(hi-v)/(hi-lo)*h}}}
   var P=scale(pts.map(function(p){return p.b}).concat(pts.map(function(p){return p.w})),[1,2,5,10,20,50],T1,H1);
-  var S=scale(pts.map(function(p){return p.s}),[0.25,0.5,1,2,5,10],T2,H2);
   add('text',{x:L,y:14,'font-size':12.5,'font-weight':600,fill:'#16242c'},monthName(crMonth)+': Brent and WTI front-month settlements');
-  add('text',{x:L,y:T2-10,'font-size':12.5,'font-weight':600,fill:'#16242c'},'WTI minus Brent');
-  [[P,2],[S,2]].forEach(function(z){var sc=z[0],dp=sc.st<1?2:0;for(var v=sc.lo;v<=sc.hi+1e-9;v+=sc.st){add('line',{x1:L,x2:W-R,y1:sc.y(v),y2:sc.y(v),stroke:'#e3e7e9'});add('text',{x:L-6,y:sc.y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},(v<0?'-':'')+'$'+num(Math.abs(v),dp))}});
+  [[P,2]].forEach(function(z){var sc=z[0],dp=sc.st<1?2:0;for(var v=sc.lo;v<=sc.hi+1e-9;v+=sc.st){add('line',{x1:L,x2:W-R,y1:sc.y(v),y2:sc.y(v),stroke:'#e3e7e9'});add('text',{x:L-6,y:sc.y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},(v<0?'-':'')+'$'+num(Math.abs(v),dp))}});
   days.forEach(function(d,i){add('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':10.5,fill:'#5d6b73'},String(+d.slice(8)))});
   function line(key,sc,color){
     if(pts.length>1)add('path',{fill:'none',stroke:color,'stroke-width':2,'stroke-linecap':'round',d:smoothPath(pts.map(function(p){return[X(p.i),sc.y(p[key])]}))});
     pts.forEach(function(p){var c=add('circle',{cx:X(p.i),cy:sc.y(p[key]),r:3,fill:color,stroke:'#fff','stroke-width':1});var tt=document.createElementNS(ns,'title');tt.textContent=fd(pd(p.d))+': '+(p[key]<0?'-':'')+'$'+num(Math.abs(p[key]),2);c.appendChild(tt)});
     var last=pts[pts.length-1];add('text',{x:X(last.i)+8,y:sc.y(last[key])+4,'font-size':11.5,'font-weight':600,fill:color},(last[key]<0?'-':'')+'$'+num(Math.abs(last[key]),2));
   }
-  line('b',P,'#0e4b43');line('w',P,'#c7802a');line('s',S,'#5d6b73');
+  /* the spread is the shaded gap between the two lines, labeled each day */
+  var top=pts.map(function(p){return[X(p.i),P.y(p.b)]}),bot=pts.map(function(p){return[X(p.i),P.y(p.w)]}).reverse();
+  if(pts.length>1)add('path',{fill:'#5d6b73','fill-opacity':.13,stroke:'none',d:smoothPath(top)+'L'+smoothPath(bot).slice(1)+'Z'});
+  var step=pts.length>16?2:1;
+  pts.forEach(function(p,k){var last=k===pts.length-1;if(!last&&(pts.length-1-k)%step)return;
+    add('text',{x:X(p.i)+(k===0?4:0),y:(P.y(p.b)+P.y(p.w))/2+4,'text-anchor':k===0?'start':'middle','font-size':last?12:10.5,'font-weight':last?700:400,fill:'#16242c'},(p.s<0?'-':'+')+num(Math.abs(p.s),2))});
+  line('b',P,'#0e4b43');line('w',P,'#c7802a');
   box.appendChild(svg);
 }
 function copyMonth(){
