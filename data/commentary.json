@@ -4,7 +4,8 @@
  "sections": [
   {
    "title": "Crude",
-   "text": "Brent has fallen in five of the six sessions since December 1. It settled at $89.70 on December 9, down $5.74 over that stretch, and WTI settled at $82.01, down $4.40. News reports tie the slide to larger-than-expected U.S. inventory builds and forecasts of a global surplus in 2027. The same reports say the floor under prices is the war involving Iran: tanker attacks in the Persian Gulf, strikes on Saudi facilities and sanctions on Iranian exports. Because Brent has dropped more than WTI, WTI's discount narrowed from $9.03 to $7.69."
+   "text": "Brent has fallen in five of the six sessions since December 1. It settled at $89.70 on December 9, down $5.74 over that stretch, and WTI settled at $82.01, down $4.40. News reports tie the slide to larger-than-expected U.S. inventory builds and forecasts of a global surplus in 2027. The same reports say the floor under prices is the war involving Iran: tanker attacks in the Persian Gulf, strikes on Saudi facilities and sanctions on Iranian exports. Because Brent has dropped more than WTI, WTI's discount narrowed from $9.03 to $7.69.",
+   "lead": true
   },
   {
    "title": "Diesel",

@@ -61,16 +61,17 @@ footer a,.sub a,td a{color:var(--brand)}
 </div>
 <div id="status" class="notice"></div>
 
-<details id="dhl"><summary class="h">Highlights</summary>
+<div id="cmt" style="display:none"><h2>Crude oil commentary <span id="cmtdate" style="font-weight:400;color:var(--muted);font-size:12px"></span></h2>
+<p id="cmtlead" style="margin:8px 0 4px"></p>
+<p class="sub" id="cmtby" style="margin-bottom:2px"></p>
+<details id="cmtmore"><summary class="h" style="margin-top:10px;font-size:13px">More commentary: diesel, gasoline, West Coast supply</summary>
+<div id="cmtbody"></div>
+<p class="sub" id="cmtsrc"></p></details></div>
+<details id="dhl"><summary class="h" style="margin-top:10px;font-size:13px">Highlights from the data</summary>
 <ul class="hl" id="hl"><li class="na">Load data to generate highlights.</li></ul></details>
 
-<details id="cmt" style="display:none"><summary class="h">Market commentary <span id="cmtdate" style="font-weight:400;color:var(--muted);font-size:12px"></span></summary>
-<p class="sub" id="cmtby"></p>
-<div id="cmtbody"></div>
-<p class="sub" id="cmtsrc"></p></details>
-
 <h2>Brent and WTI crude futures: daily settlements</h2>
-<p class="sub">Front-month settlements from CME Group's <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI</a> settlement pages: the first contract month listed on each trade date.</p>
+<p class="sub">Front-month settlements from CME Group's <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI</a> settlement pages: the first contract month listed on each trade date. Each recent row links to CME's page for that trade date so the figure can be checked at the source; CME keeps only the five most recent dates.</p>
 <p class="sub" id="crsrc"></p>
 <p class="noprint" style="margin:10px 0 6px"><label for="crmonth">Month </label><select id="crmonth" style="font:inherit;padding:4px 6px"></select> <button id="crcopy" class="ghost">Copy month for Excel</button> <span id="crmsg" class="sub"></span></p>
 <textarea id="crtext" class="noprint" style="display:none;width:100%;height:60px;font:inherit"></textarea>
@@ -88,7 +89,7 @@ footer a,.sub a,td a{color:var(--brand)}
 
 <h2>Los Angeles spot, last 90 days</h2>
 <div id="chart"></div>
-<div class="legend"><span><i class="sw" style="background:#0e4b43"></i>LA RBOB regular gasoline</span><span><i class="sw" style="background:#c7802a"></i>LA CARB diesel</span><span>cts/gal</span></div>
+<div class="legend"><span><i class="sw" style="background:#0e4b43"></i>LA RBOB regular gasoline</span><span><i class="sw" style="background:#c7802a"></i>LA CARB diesel</span><span>Dotted: 10-day average</span><span>cts/gal</span></div>
 
 <h2>California crude</h2>
 <p class="sub">EIA monthly surveys, plus weekly imports. First purchase prices are what buyers paid at the lease and run about two months behind. EIA has withheld the Midway-Sunset and Kern River field prices since late 2025, so the statewide average is shown. No free daily California posted price remains: Chevron and Plains stopped publishing theirs on January 1, 2025.</p>
@@ -216,14 +217,18 @@ function renderCrFut(){
   lg.forEach(function(r){var m=r.date.slice(0,7);if(months.indexOf(m)<0)months.push(m)});months.sort().reverse();
   if(months.indexOf(crMonth)<0)crMonth=lg[0]?lg[0].date.slice(0,7):nowM;
   var sel=$('crmonth');sel.innerHTML='';months.forEach(function(m){var o=el('option',{value:m,text:monthName(m)});if(m===crMonth)o.selected=true;sel.appendChild(o)});
-  head(t,['Settlement date','Brent ($/bbl)','WTI ($/bbl)','WTI minus Brent','Brent change','WTI change']);
+  head(t,['Settlement date','Brent ($/bbl)','WTI ($/bbl)','WTI minus Brent','Brent change','WTI change','Check on CME']);
   renderCrChart();
   var a=mtd(crMonth);
-  if(a){var ar=el('tr',null,[el('td',{text:monthName(crMonth)+' average to date ('+a.n+(a.n===1?' day)':' days)')}),el('td',{text:num(a.brent,2)}),el('td',{text:num(a.wti,2)}),chg(a.wti-a.brent,2),el('td',{colspan:2,text:''})]);ar.style.fontWeight='600';t.appendChild(ar)}
+  if(a){var ar=el('tr',null,[el('td',{text:monthName(crMonth)+' average to date ('+a.n+(a.n===1?' day)':' days)')}),el('td',{text:num(a.brent,2)}),el('td',{text:num(a.wti,2)}),chg(a.wti-a.brent,2),el('td',{colspan:3,text:''})]);ar.style.fontWeight='600';t.appendChild(ar)}
   var rows=lg.filter(function(r){return r.date.slice(0,7)===crMonth});
-  if(!rows.length){t.appendChild(el('tr',null,[el('td',{colspan:6,cls:'na',text:'No settlements for this month.'})]));return}
-  rows.forEach(function(r){var pv=lg[lg.indexOf(r)+1];
-    t.appendChild(el('tr',null,[el('td',{text:fd(pd(r.date))}),el('td',{text:num(r.brent,2)}),el('td',{text:num(r.wti,2)}),chg(r.wti-r.brent,2),chg(pv?r.brent-pv.brent:null,2),chg(pv?r.wti-pv.wti:null,2)]))});
+  if(!rows.length){t.appendChild(el('tr',null,[el('td',{colspan:7,cls:'na',text:'No settlements for this month.'})]));return}
+  var CMEB='https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html',CMEW='https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html';
+  rows.forEach(function(r){var pv=lg[lg.indexOf(r)+1],ck=el('td',{cls:'na'});
+    if(lg.indexOf(r)<5){var h='#tradeDate='+r.date.slice(5,7)+'%2F'+r.date.slice(8,10)+'%2F'+r.date.slice(0,4);ck.className='';
+      ck.appendChild(el('a',{href:CMEB+h,target:'_blank',rel:'noopener',text:'Brent'}));ck.appendChild(document.createTextNode(' \u00b7 '));ck.appendChild(el('a',{href:CMEW+h,target:'_blank',rel:'noopener',text:'WTI'}))}
+    else ck.textContent='No longer on CME';
+    t.appendChild(el('tr',null,[el('td',{text:fd(pd(r.date))}),el('td',{text:num(r.brent,2)}),el('td',{text:num(r.wti,2)}),chg(r.wti-r.brent,2),chg(pv?r.brent-pv.brent:null,2),chg(pv?r.wti-pv.wti:null,2),ck]))});
 }
 function renderCrChart(){
   var box=$('crchart');box.innerHTML='';
@@ -298,9 +303,11 @@ function smoothPath(p){
 function renderChart(){
   var box=$('chart');box.innerHTML='';
   var A=D.spot.la_gas||[],B=D.spot.la_dsl||[],all=A.concat(B);
+  function avg(S,n){var o=[];for(var i=n-1;i<S.length;i++){var t=0;for(var k=0;k<n;k++)t+=S[i-k].v;o.push({t:S[i].t,v:t/n})}return o}
+  var MA=avg(A,10),MB=avg(B,10);
   if(A.length<3&&B.length<3){box.appendChild(el('div',{cls:'na',text:'The chart needs price history. Load data with an EIA key.'}));return}
   var t1=Math.max.apply(null,all.map(function(p){return p.t})),t0=t1-90*DAY;
-  A=A.filter(function(p){return p.t>=t0});B=B.filter(function(p){return p.t>=t0});all=A.concat(B);
+  A=A.filter(function(p){return p.t>=t0});B=B.filter(function(p){return p.t>=t0});MA=MA.filter(function(p){return p.t>=t0});MB=MB.filter(function(p){return p.t>=t0});all=A.concat(B);
   var lo=Math.min.apply(null,all.map(function(p){return p.v})),hi=Math.max.apply(null,all.map(function(p){return p.v}));
   var step=[5,10,20,25,50,100,200].filter(function(s){return(hi-lo)/s<=6})[0]||500;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi=lo+step;
   var W=900,H=250,L=48,R=14,T=10,Bm=26,ns='http://www.w3.org/2000/svg';
@@ -310,6 +317,7 @@ function renderChart(){
   for(var v=lo;v<=hi+1e-9;v+=step){add('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#e3e7e9'});add('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'#5d6b73'},num(v,0))}
   for(var i=0;i<=3;i++){var tt=t0+(t1-t0)*i/3;add('text',{x:X(tt),y:H-6,'text-anchor':i===0?'start':i===3?'end':'middle','font-size':11,fill:'#5d6b73'},fd(tt))}
   [[A,'#0e4b43'],[B,'#c7802a']].forEach(function(s){if(s[0].length>1)add('path',{fill:'none',stroke:s[1],'stroke-width':2,'stroke-linecap':'round',d:smoothPath(s[0].map(function(p){return[X(p.t),Y(p.v)]}))})});
+  [[MA,'#0e4b43'],[MB,'#c7802a']].forEach(function(s){if(s[0].length>1)add('path',{fill:'none',stroke:s[1],'stroke-width':1.6,'stroke-dasharray':'2 5','stroke-linecap':'round',opacity:.85,d:smoothPath(s[0].map(function(p){return[X(p.t),Y(p.v)]}))})});
   box.appendChild(svg);
 }
 
@@ -427,7 +435,7 @@ var wkc=['Item','Week ending','Latest','Week change','Year ago','Year change'];
 section('crude',['Item','Period','Latest','Change','Year ago','Year change'],'Loads with an EIA key');section('stocks',wkc,'Loads with an EIA key');section('retail',wkc,'Loads with an EIA key');
 snapshot();renderAll();
 var OPEN=store('wcfb_open')||{};
-['dhl','cmt'].forEach(function(id){var d=$(id);d.open=!!OPEN[id];d.addEventListener('toggle',function(){OPEN[id]=d.open;store('wcfb_open',OPEN)})});
+['dhl','cmtmore'].forEach(function(id){var d=$(id);d.open=!!OPEN[id];d.addEventListener('toggle',function(){OPEN[id]=d.open;store('wcfb_open',OPEN)})});
 function getJson(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 getJson('data/settlements.json').then(function(j){
   var rows=(j.settlements||[]).filter(function(r){return r.date&&isFinite(r.brent)&&isFinite(r.wti)});if(!rows.length)return;
@@ -437,11 +445,14 @@ getJson('data/settlements.json').then(function(j){
 }).catch(function(){});
 getJson('data/commentary.json').then(function(j){
   if(!j.sections||!j.sections.length)return;
-  $('cmtby').textContent=(j.date?fd(pd(j.date),true)+'. ':'')+(j.byline||'');
+  var secs=j.sections.slice(),li=0;secs.forEach(function(x,i){if(x.lead)li=i});var lead=secs.splice(li,1)[0];
+  $('cmtlead').textContent=String(lead.text||'');
+  $('cmtby').textContent=j.byline||'';
   var body=$('cmtbody');body.innerHTML='';
-  j.sections.forEach(function(x){body.appendChild(el('p',{style:'margin:8px 0'},[el('b',{text:x.title+'. '}),String(x.text||'')]))});
+  secs.forEach(function(x){body.appendChild(el('p',{style:'margin:8px 0'},[el('b',{text:x.title+'. '}),String(x.text||'')]))});
+  $('cmtmore').style.display=secs.length?'block':'none';
   var src=$('cmtsrc');src.innerHTML='';
-  (j.sources||[]).filter(function(x){return /^https:\/\//.test(x.url||'')}).forEach(function(x,i){src.appendChild(document.createTextNode(i?' · ':'News sources: '));src.appendChild(el('a',{href:x.url,target:'_blank',rel:'noopener',text:x.title||x.url}))});
+  (j.sources||[]).filter(function(x){return /^https:\/\//.test(x.url||'')}).forEach(function(x,i){src.appendChild(document.createTextNode(i?' \u00b7 ':'News sources: '));src.appendChild(el('a',{href:x.url,target:'_blank',rel:'noopener',text:x.title||x.url}))});
   $('cmtdate').textContent=j.date?'\u00b7 '+fd(pd(j.date)):'';
   $('cmt').style.display='block';
 }).catch(function(){});
