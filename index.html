@@ -62,7 +62,8 @@ footer a,.sub a,td a{color:var(--brand)}
 </div>
 <div id="status" class="notice"></div>
 
-<div id="cmt" style="display:none"><h2>Crude oil commentary <span id="cmtdate" style="font-weight:400;color:var(--muted);font-size:12px"></span></h2>
+<div id="cmt" style="display:none"><h2>Crude oil commentary <select id="cmtsel" aria-label="Commentary date" style="font:inherit;font-size:12px;font-weight:400;padding:2px 4px;margin-left:8px"></select> <button id="cmtprev" class="ghost noprint" style="padding:2px 9px;font-size:12px">Earlier</button> <button id="cmtnext" class="ghost noprint" style="padding:2px 9px;font-size:12px">Later</button></h2>
+<div class="wrap" id="cmtcmp" style="margin:8px 0 2px"></div>
 <p id="cmtlead" style="margin:8px 0 4px"></p>
 <p class="sub" id="cmtby" style="margin-bottom:2px"></p>
 <details id="cmtmore"><summary class="h" style="margin-top:10px;font-size:13px">More commentary: diesel, gasoline, West Coast supply</summary>
@@ -408,7 +409,7 @@ function snapshot(){
 }
 function renderAll(){
   var latest=renderSpot();renderCrFut();renderManual();renderDiff();renderChart();renderHL();
-  LASTSPOT=latest;stamp();
+  LASTSPOT=latest;stamp();if(typeof renderCmt==='function')renderCmt();
 }
 function section(id,cols,msg){var t=$(id);head(t,cols);t.appendChild(el('tr',null,[el('td',{colspan:cols.length,cls:'na',text:msg})]))}
 function load(){
@@ -442,19 +443,37 @@ getJson('data/settlements.json').then(function(j){
   $('crsrc').textContent=j.updated?'Latest trade date on file: '+fd(pd(j.updated))+'.':'';
   renderCrFut();renderHL();stamp();
 }).catch(function(){});
-getJson('data/commentary.json').then(function(j){
-  if(!j.sections||!j.sections.length)return;
+/* ---------- commentary archive: one file per date, with the prices of that day for a then-and-now comparison */
+var CMT={dates:[],cur:null};
+function renderCmt(){
+  var j=CMT&&CMT.cur;if(!j||!j.sections||!j.sections.length)return;
+  var sel=$('cmtsel');sel.innerHTML='';CMT.dates.slice().reverse().forEach(function(d){var o=el('option',{value:d,text:fd(pd(d))});if(d===j.date)o.selected=true;sel.appendChild(o)});
+  var ix=CMT.dates.indexOf(j.date);$('cmtprev').disabled=ix<=0;$('cmtnext').disabled=ix<0||ix>=CMT.dates.length-1;
   var secs=j.sections.slice(),li=0;secs.forEach(function(x,i){if(x.lead)li=i});var lead=secs.splice(li,1)[0];
   $('cmtlead').textContent=String(lead.text||'');
-  $('cmtby').textContent=j.byline||'';
+  $('cmtby').textContent=(j.retrospective?'Written afterwards, on '+fd(pd(j.written||j.date))+', with hindsight. ':'')+(j.byline||'');
   var body=$('cmtbody');body.innerHTML='';
   secs.forEach(function(x){body.appendChild(el('p',{style:'margin:8px 0'},[el('b',{text:x.title+'. '}),String(x.text||'')]))});
   $('cmtmore').style.display=secs.length?'block':'none';
   var src=$('cmtsrc');src.innerHTML='';
   (j.sources||[]).filter(function(x){return /^https:\/\//.test(x.url||'')}).forEach(function(x,i){src.appendChild(document.createTextNode(i?' \u00b7 ':'News sources: '));src.appendChild(el('a',{href:x.url,target:'_blank',rel:'noopener',text:x.title||x.url}))});
-  $('cmtdate').textContent=j.date?'\u00b7 '+fd(pd(j.date)):'';
+  /* then and now: only when an earlier date is selected */
+  var cmp=$('cmtcmp'),sn=j.snapshot;cmp.innerHTML='';
+  if(sn&&ix>=0&&ix<CMT.dates.length-1){
+    var lg=futlog()[0],g=stats(D.spot.la_gas),dz=stats(D.spot.la_dsl),t=el('table');cmp.appendChild(t);
+    head(t,['Then and now','On '+fd(pd(j.date)),'Latest','Change']);
+    [['Brent settlement ($/bbl)',sn.brent,lg?lg.brent:null],['WTI settlement ($/bbl)',sn.wti,lg?lg.wti:null],
+     ['WTI minus Brent ($/bbl)',sn.brent!=null&&sn.wti!=null?sn.wti-sn.brent:null,lg?lg.wti-lg.brent:null],
+     ['Los Angeles gasoline spot (cts/gal)',sn.la_gas,g?g.last.v:null],['Los Angeles CARB diesel spot (cts/gal)',sn.la_dsl,dz?dz.last.v:null]].forEach(function(r){
+      if(r[1]==null)return;t.appendChild(el('tr',null,[el('td',{text:r[0]}),el('td',{text:num(r[1],2)}),el('td',{text:r[2]==null?'\u2014':num(r[2],2)}),chg(r[2]==null?null:r[2]-r[1],2)]))});
+  }
   $('cmt').style.display='block';
-}).catch(function(){});
+}
+function loadCmt(d){return getJson('data/commentary/'+d+'.json').then(function(j){j.date=j.date||d;CMT.cur=j;renderCmt()}).catch(function(){})}
+getJson('data/commentary/index.json').then(function(j){CMT.dates=(j.dates||[]).slice().sort();if(CMT.dates.length)loadCmt(CMT.dates[CMT.dates.length-1])}).catch(function(){});
+$('cmtsel').addEventListener('change',function(){loadCmt(this.value)});
+$('cmtprev').addEventListener('click',function(){var i=CMT.dates.indexOf(CMT.cur.date);if(i>0)loadCmt(CMT.dates[i-1])});
+$('cmtnext').addEventListener('click',function(){var i=CMT.dates.indexOf(CMT.cur.date);if(i<CMT.dates.length-1)loadCmt(CMT.dates[i+1])});
 var k=store('wcfb_key');
 getJson('data/eia.json').then(function(j){if(!j.data)throw 0;PRE=j.data;
   var bar=document.querySelector('.bar');bar.querySelector('label').style.display='none';$('key').style.display='none';$('load').style.display='none';bar.querySelector('a').style.display='none';

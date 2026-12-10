@@ -41,5 +41,15 @@
    "title": "EIA Gasoline and Diesel Fuel Update",
    "url": "https://www.eia.gov/petroleum/gasdiesel/"
   }
- ]
+ ],
+ "written": "2026-12-10",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 89.7,
+  "wti": 82.01,
+  "settle_date": "2026-12-09",
+  "la_gas": 296.9,
+  "la_dsl": 352.2,
+  "spot_date": "2026-12-08"
+ }
 }
