@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-11",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "The two benchmarks moved in opposite directions on December 10. Brent settled at $90.18, up 48 cents, and WTI settled at $81.91, down 10 cents; both figures come from a free quote site and have not yet been confirmed against CME, so treat them as unverified. Month to date Brent is down $5.26 and WTI is down $4.50, and over the last five sessions they are down $2.76 and $2.45. WTI's discount to Brent widened to $8.27 from $7.69 a day earlier, though it is still narrower than the $9.03 of December 1. News reports from the session describe a market caught between a fifth straight weekly build in U.S. commercial crude stocks, which the EIA put at 2.4 million barrels to 424.6 million, and continued tanker hazards in the Strait of Hormuz and strikes on Saudi facilities. The same reports note that the Federal Reserve raised interest rates on December 9 and that the dollar was firm.",
+   "lead": true
+  },
+  {
+   "title": "Diesel",
+   "text": "The EIA spot prices on this page have not updated since the previous note: the latest Los Angeles CARB diesel figure is still 352.20 cts/gal for December 8. The retail side is following the spot market down. California diesel averaged $6.942 a gallon in the week of December 7, down 24.2 cts on the week and 95.5 cts in four weeks, and the U.S. average fell 18.8 cts to $5.286. Both are still more than 40% above a year ago."
+  },
+  {
+   "title": "What to watch",
+   "text": "Spot prices, West Coast stocks and refinery figures are unchanged from the previous note, so the gasoline and crude supply sections are not repeated today; the next EIA weekly report will refresh them. The December 10 settlements should be checked against CME once its figures are loaded. News reports on Friday, December 11 describe both benchmarks trading lower, with Brent at its lowest since late August, after the U.S. House passed a resolution to halt the war with Iran unless Congress authorizes it and Israel's parliament approved a new government. Those are intraday reports, not settlements, and the analysts quoted caution that neither event ends the conflict."
+  }
+ ],
+ "sources": [
+  {
+   "title": "WiseVoter: oil futures on December 10",
+   "url": "https://wisevoter.com/world/2026/12/10/crude-oil-futures-rise-december-10"
+  },
+  {
+   "title": "WiseVoter: Brent falls after U.S. House vote and Israeli government change, December 11",
+   "url": "https://wisevoter.com/world/2026/12/11/brent-crude-falls-lowest-since-august"
+  },
+  {
+   "title": "HDFC Sky: oil prices on December 11",
+   "url": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-11-2026-brent-falls-2percent-to-88-4-as-iran-war-risk-premium-eases"
+  },
+  {
+   "title": "EIA Gasoline and Diesel Fuel Update",
+   "url": "https://www.eia.gov/petroleum/gasdiesel/"
+  },
+  {
+   "title": "EIA Weekly Petroleum Status Report",
+   "url": "https://www.eia.gov/petroleum/supply/weekly/"
+  }
+ ],
+ "written": "2026-12-11",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 90.18,
+  "wti": 81.91,
+  "settle_date": "2026-12-10",
+  "la_gas": 296.9,
+  "la_dsl": 352.2,
+  "spot_date": "2026-12-08"
+ }
+}
