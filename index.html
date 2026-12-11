@@ -90,6 +90,17 @@ footer a,.sub a,td a{color:var(--brand)}
 <div class="legend"><span><i class="sw" style="background:var(--brent)"></i>Brent</span><span><i class="sw" style="background:var(--wti)"></i>WTI</span><span><i class="sw" style="background:var(--wti);opacity:.2;height:10px"></i>Shaded gap: WTI minus Brent, $/bbl</span><span>Hollow point: unverified</span></div>
 <div class="wrap" style="margin-top:10px"><table class="manual" id="crfut"></table></div>
 
+<div id="c5wrap" style="display:none">
+<h2>Crude oil stocks against the five-year range</h2>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
+<div><div id="c5title" style="font-size:14px;font-weight:700;color:var(--ink)"></div><div class="sub" id="c5sub" style="margin:2px 0 0"></div></div>
+<div class="noprint"><button id="c5wc" class="ghost" style="padding:4px 12px;font-size:12px">West Coast</button><button id="c5us" class="ghost" style="padding:4px 12px;font-size:12px;margin-left:-1px">U.S.</button></div>
+</div>
+<div id="c5leg" style="display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12px;color:var(--muted,#5d6b73)"></div>
+<div id="c5chart" style="position:relative;margin-top:6px"></div>
+<p class="sub" style="margin-top:2px">Data: U.S. Energy Information Administration, Weekly Petroleum Status Report. Shaded band: lowest to highest level for each week over the previous five years; the lines inside it are those years, lighter for earlier years (key above the chart; hover for each year's level). Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA, U.S. series</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTP51&amp;f=W" target="_blank" rel="noopener">EIA, West Coast series</a></p>
+</div>
+
 <h2>Spot prices</h2>
 <p class="sub">Daily closing spot prices republished by EIA. These are physical spot prices, not CME futures settlements, and EIA posts them about one business day late. Products in cts/gal, crude in $/bbl. Low and high are the 30-day range of daily closes, not an intraday trading range. The Source link on each row opens EIA's own history for that exact series.</p>
 <div class="wrap"><table id="spot"></table></div>
@@ -110,15 +121,6 @@ footer a,.sub a,td a{color:var(--brand)}
 <h2>West Coast (PADD 5) supply</h2>
 <p class="sub">EIA Weekly Petroleum Status Report. Stocks in thousand barrels.</p>
 <div class="wrap"><table id="stocks"></table></div>
-<div id="c5wrap" style="display:none;margin-top:22px">
-<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
-<div><div id="c5title" style="font-size:14px;font-weight:700;color:var(--ink)"></div><div class="sub" id="c5sub" style="margin:2px 0 0"></div></div>
-<div class="noprint"><button id="c5us" class="ghost" style="padding:4px 12px;font-size:12px">U.S.</button><button id="c5wc" class="ghost" style="padding:4px 12px;font-size:12px;margin-left:-1px">West Coast</button></div>
-</div>
-<div id="c5leg" style="display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12px;color:var(--muted,#5d6b73)"></div>
-<div id="c5chart" style="position:relative;margin-top:6px"></div>
-<p class="sub" style="margin-top:2px">Data: U.S. Energy Information Administration, Weekly Petroleum Status Report. Shaded band: lowest to highest level for each week over the previous five years; the lines inside it are those years, lighter for earlier years (key above the chart; hover for each year's level). Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA, U.S. series</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTP51&amp;f=W" target="_blank" rel="noopener">EIA, West Coast series</a></p>
-</div>
 
 <h2>Retail prices</h2>
 <p class="sub">EIA weekly retail survey, $/gal including taxes.</p>
@@ -425,7 +427,7 @@ function renderRetail(rows){
 }
 
 /* ---------- commercial crude stocks against the previous five-year range ---------- */
-var C5={rows:null,area:'NUS'};
+var C5={rows:null,area:'R50'};
 function renderC5(){
   var rows=C5.rows;if(!rows)return;
   var S=series(rows,function(r){return r.duoarea===C5.area}).map(function(p){return{t:p.t,v:p.v/1000}});if(S.length<60){$('c5wrap').style.display='none';return}
