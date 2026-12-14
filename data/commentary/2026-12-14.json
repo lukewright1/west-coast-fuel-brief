@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-14",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude had its largest one-day fall of the month on Friday, December 11. Brent settled at $84.77, down $5.41 or 6.0%, and WTI settled at $77.20, down $4.71 or 5.8%; both figures, like those for December 10, come from a free quote site and have not yet been confirmed against CME, so treat them as unverified. Over the week Brent lost $6.86 (7.5%) and WTI $5.95 (7.2%), and month to date they are down $10.67 and $9.21. Because Brent fell further, WTI's discount narrowed to $7.57 from $8.27 a day earlier, the smallest gap in the December figures on this page. News reports attribute the drop to a smaller war risk premium: the U.S. House voted to limit American military involvement in the war with Iran and Israel changed governments, which traders read as signs the conflict may not widen. The same reports describe the settlements as the lowest since August and note that the fall came on top of a 2.4 million barrel build in U.S. commercial crude stocks, while tanker attacks in the Strait of Hormuz and strikes on Saudi Arabia continue.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "The EIA spot prices, West Coast stocks, refinery figures and retail prices on this page have not updated since the previous note, so the diesel, gasoline and crude supply sections are not repeated today. The latest Los Angeles spot prices, 296.90 cts/gal for gasoline and 352.20 cts/gal for CARB diesel, are for December 8 and so predate Friday's fall in crude. The December 10 and 11 settlements should be checked against CME once its figures are loaded. The next EIA weekly report is due Wednesday, December 16. News reports on Monday, December 14 show Brent trading near $85.50, up a little under 1%, after OPEC's monthly report trimmed its 2026 demand growth estimate to 0.12 million b/d from 0.18 million and put Saudi production at 9.30 million b/d in November, down from 10.56 million in October. They also report the President saying on Sunday that he would likely veto a defense bill restricting strikes on Iran. Those are intraday reports, not settlements."
+  }
+ ],
+ "sources": [
+  {
+   "title": "FinanceFeeds: Brent $84.77 after a 7.5% weekly drop",
+   "url": "https://financefeeds.com/oil-price-today-brent-84-77-saturday-week-ahead-after-6-percent-drop-lowest-since-august-bull-90-bear-79/"
+  },
+  {
+   "title": "WiseVoter: oil prices rise Monday after four-month lows, December 14",
+   "url": "https://wisevoter.com/world/2026/12/14/oil-prices-rise-after-four-month-lows"
+  },
+  {
+   "title": "Invezz: OPEC cuts 2026 demand growth view as Saudi output falls, December 14",
+   "url": "https://invezz.com/news/2026/12/14/oil-price-today-opec-cuts-2026-demand-growth-saudi-output-falls/"
+  },
+  {
+   "title": "EIA Weekly Petroleum Status Report",
+   "url": "https://www.eia.gov/petroleum/supply/weekly/"
+  }
+ ],
+ "written": "2026-12-14",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 84.77,
+  "wti": 77.2,
+  "settle_date": "2026-12-11",
+  "la_gas": 296.9,
+  "la_dsl": 352.2,
+  "spot_date": "2026-12-08"
+ }
+}
