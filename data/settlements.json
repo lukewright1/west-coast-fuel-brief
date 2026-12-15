@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "source": "CME Group settlement pages where marked cme; free quote-site closes where marked unverified",
  "settlements": [
   {
@@ -54,6 +54,12 @@
    "date": "2026-12-11",
    "brent": 84.77,
    "wti": 77.2,
+   "source": "unverified"
+  },
+  {
+   "date": "2026-12-14",
+   "brent": 84.78,
+   "wti": 77.52,
    "source": "unverified"
   }
  ]
