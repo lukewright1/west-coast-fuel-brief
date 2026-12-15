@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-15",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude barely moved on Monday, December 14, holding near the four-month lows reached on Friday. Brent settled at $84.78, up 1 cent, and WTI settled at $77.52, up 32 cents or 0.4%; like the December 10 and 11 figures, these come from a free quote site and have not yet been confirmed against CME, so treat them as unverified. Against the previous Monday, Brent is down $5.11 (5.7%) and WTI $4.07 (5.0%), and month to date they are down $10.66 and $8.89. Because WTI gained while Brent was flat, WTI's discount narrowed again, to $7.26 from $7.57 on Friday and $9.03 on December 1, the smallest gap in the December figures on this page. News reports say Brent traded as high as $86.19 before giving the gain back, with a firmer dollar, softer tanker freight rates and returning Middle East supply offsetting weekend fighting in the region. The same reports point to OPEC's monthly report, which trimmed its 2026 demand growth estimate and kept non-OPEC+ supply growth at about 600,000 b/d for 2026 and 2027, a combination read as a supply overhang next year. OPEC's Saudi figures pulled in different directions: Saudi Arabia's own reporting shows production falling to 9.30 million b/d in November from 10.56 million in October, while the secondary sources OPEC uses put Saudi output up 308,000 b/d at 9.50 million.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "The EIA spot prices, West Coast stocks, refinery figures and retail prices on this page have not updated since the previous note, so the diesel, gasoline and crude supply sections are again not repeated. The latest Los Angeles spot prices, 296.90 cts/gal for gasoline and 352.20 cts/gal for CARB diesel, are for December 8 and predate the fall in crude since then. News reports show product futures weaker than crude on Monday, with NYMEX ULSD down 6.12 cts (1.9%) at $3.1581 a gallon and RBOB down 1.90 cts at $2.3373. The next EIA weekly report is due Wednesday, December 16, and the December 10, 11 and 14 settlements should be checked against CME once its figures are loaded. The January WTI contract is close to expiry; when the front month switches to February the settlement in the table can move for that reason alone. News reports on Tuesday, December 15 show Brent trading lower, between about $83.80 and $84.20, described as its lowest since early August. They cite expectations of a supply surplus in 2027, which the IEA now puts at 2.5 million b/d, down from 3.8 million in its previous forecast, and note that reported tanker strikes near Oman and in the Strait of Hormuz on Monday did not lift prices. Those are intraday reports, not settlements."
+  }
+ ],
+ "sources": [
+  {
+   "title": "DTN: Oil steady as Hormuz tensions offset by OPEC supply, December 14",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/14/oil-steady-hormuz-tensions-offset"
+  },
+  {
+   "title": "Invezz: Brent hits lowest since early August as surplus fears bite, December 15",
+   "url": "https://invezz.com/news/2026/12/15/oil-price-today-brent-hits-lowest-since-early-august-surplus-fears/"
+  },
+  {
+   "title": "EnergyNow: Oil prices edge lower as supply surplus concerns outweigh Saudi production cuts, December 15",
+   "url": "https://energynow.com/2026/12/oil-prices-edge-lower-as-global-supply-surplus-concerns-outweigh-saudi-production-cuts/"
+  },
+  {
+   "title": "ENGINE: Brent eases as 2027 surplus concerns outweigh tanker attacks, December 15",
+   "url": "https://www.engine.online/news/brent-eases-as-2027-surplus-concerns-outweigh-tanker-attacks-8594"
+  }
+ ],
+ "written": "2026-12-15",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 84.78,
+  "wti": 77.52,
+  "settle_date": "2026-12-14",
+  "la_gas": 296.9,
+  "la_dsl": 352.2,
+  "spot_date": "2026-12-08"
+ }
+}
