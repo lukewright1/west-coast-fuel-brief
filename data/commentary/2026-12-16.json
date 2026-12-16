@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-16",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude fell to new lows for the month on Tuesday, December 15. Brent settled at $83.17, down $1.61 or 1.9%, and WTI settled at $76.08, down $1.44 or 1.9%; both are CME-confirmed, and the December 10, 11 and 14 settlements that earlier notes flagged as unverified have now also been confirmed against CME with no change to the figures. Against the previous Tuesday, Brent is down $7.58 (8.4%) and WTI $6.21 (7.5%), and month to date they are down $12.27 and $10.33. Brent again fell slightly more than WTI, so WTI's discount narrowed to $7.09 from $7.26 on Monday and $9.03 on December 1, the smallest gap in the December figures on this page. News reports describe these as the lowest settlements since early August and put the weight on demand and oversupply rather than the Middle East: expectations that supply will outrun consumption in 2027, a dollar near a 21-month high, and growing expectations of another Federal Reserve rate increase in January. The same reports point to China, where November refinery runs fell 3.1% from a year earlier while crude imports rose to 12.24 million b/d, implying more oil going into storage. A drone strike on a tanker loading near Basra on Tuesday and a projectile that hit an LNG tanker on Monday were reported as continuing risks but did not stop the fall.",
+   "lead": true
+  },
+  {
+   "title": "Diesel",
+   "text": "The EIA spot prices on this page still have not updated; the latest Los Angeles CARB diesel figure remains 352.20 cts/gal for December 8. Retail prices have updated, and the decline has steepened. California diesel averaged $6.522 a gallon in the week of December 14, down 42.0 cts on the week and 121.1 cts in four weeks. The West Coast average fell 36.4 cts to $5.894 and the U.S. average fell 27.1 cts to $5.015. California is still 36% above a year ago and the U.S. average 39% above. News reports describe this as the seventh straight weekly decline in the national average and the largest of the run, attributing it mainly to cheaper crude and to refineries running harder after the maintenance and hurricane seasons."
+  },
+  {
+   "title": "West Coast gasoline",
+   "text": "Retail gasoline is falling more slowly than diesel. California regular averaged $5.051 a gallon in the week of December 14, down 8.1 cts on the week and 33.6 cts in four weeks, and remains 21% above a year ago. The West Coast average fell 10.3 cts to $4.511 and the U.S. average fell 7.1 cts to $3.393. Los Angeles averaged $5.004, down 8.1 cts, and San Francisco $5.090, down 7.2 cts. The Los Angeles spot gasoline price on this page, 296.90 cts/gal, is still the December 8 figure, and West Coast stocks and refinery figures are unchanged from earlier notes."
+  },
+  {
+   "title": "What to watch",
+   "text": "The EIA weekly report for the week ended December 11 is due today, Wednesday, December 16, and had not reached this page when this note was written; West Coast stocks, refinery runs and imports are therefore still those for the week ended December 4, and the crude supply section is not repeated. U.S. commercial crude stocks on this page rose 14.8 million barrels over the five weeks to December 4. News reports say the API's industry survey showed a 1.43 million barrel fall in U.S. crude stocks last week, where analysts had expected a rise, with gasoline up 495,000 barrels and distillate up 255,000 barrels; those are not EIA figures. The Los Angeles spot prices here are for December 8 and predate most of this month's fall in crude. The January WTI contract is close to expiry; when the front month switches to February the settlement in the table can move for that reason alone. News reports on Wednesday morning show Brent trading near $84.71 and WTI near $77.34, up a little under 2%, citing the API figures and the tanker attack near Basra, with the IEA's projected 2027 surplus of 2.5 million b/d described as limiting the rebound. Those are intraday reports, not settlements."
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Nation: Brent and US crude fall 1.9% to four-month lows on December 15",
+   "url": "https://www.nationthailand.com/news/world/40074689"
+  },
+  {
+   "title": "Euronext: Oil prices rise more than 1% but remain near four-month lows, December 16",
+   "url": "https://live.euronext.com/en/financial-news/oil-prices-rise-more-1-remain-near-four-month-lows"
+  },
+  {
+   "title": "Angel One: Crude oil prices rise after unexpected US inventory decline, December 16",
+   "url": "https://www.angelone.in/news/commodities/crude-oil-prices-rise-today-after-unexpected-us-inventory-decline-december-16-2026"
+  },
+  {
+   "title": "Blue Book Services: Diesel posts biggest drop of its seven-week slide, December 16",
+   "url": "https://www.bluebookservices.com/diesel-posts-biggest-drop-of-its-seven-week-slide/"
+  },
+  {
+   "title": "EIA Gasoline and Diesel Fuel Update",
+   "url": "https://www.eia.gov/petroleum/gasdiesel/"
+  },
+  {
+   "title": "EIA Weekly Petroleum Status Report",
+   "url": "https://www.eia.gov/petroleum/supply/weekly/"
+  }
+ ],
+ "written": "2026-12-16",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 83.17,
+  "wti": 76.08,
+  "settle_date": "2026-12-15",
+  "la_gas": 296.9,
+  "la_dsl": 352.2,
+  "spot_date": "2026-12-08"
+ }
+}
