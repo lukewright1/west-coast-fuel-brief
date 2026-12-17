@@ -70,9 +70,9 @@
   },
   {
    "date": "2026-12-16",
-   "brent": 84.89,
-   "wti": 78.72,
-   "source": "unverified"
+   "brent": 86.18,
+   "wti": 78.34,
+   "source": "cme"
   }
  ]
 }
