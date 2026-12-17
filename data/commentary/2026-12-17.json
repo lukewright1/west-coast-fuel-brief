@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-17",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude rebounded on Wednesday, December 16, from Tuesday's lows for the month. Brent settled at $86.18, up $3.01 or 3.6%, and WTI settled at $78.34, up $2.26 or 3.0%; both are CME-confirmed. The rise recovered less than the fall of the previous three sessions: both remain below their December 10 settlements of $90.18 and $81.91, and against the previous Wednesday Brent is down $3.52 (3.9%) and WTI $3.67 (4.5%). Month to date they are down $9.26 and $8.07. Brent rose more than WTI, so WTI's discount widened to $7.84 from $7.09 on Tuesday, which had been the smallest gap in the December figures on this page. News reports attribute the move to two things. The first is shipping risk in the Gulf: drones were reported to have struck two tankers loading fuel near Basra, setting one on fire, a third tanker carrying Iraqi crude was reported attacked farther offshore, and Iran's Revolutionary Guards Navy said four tankers were burning in the Strait of Hormuz and announced what it called a new phase of managing the waterway, a claim the reports say could not be independently verified. The second is the EIA's weekly report, covered in yesterday's note, which showed U.S. commercial crude stocks down 2.1 million barrels where analysts had expected a rise of 860 thousand. The same reports say the factors behind last week's fall have not gone away: the IEA's projected 2027 surplus of 2.5 million b/d, a stronger dollar, and expectations of a Federal Reserve rate increase in January.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "The product and supply figures on this page have not updated since yesterday's note, so the Diesel, West Coast gasoline and West Coast crude supply sections are not repeated. Los Angeles spot gasoline (265.00 cts/gal) and CARB diesel (322.80 cts/gal) are still for December 15, the day of crude's low, and do not yet reflect Wednesday's $3.01 rise in Brent; the next spot rows will show how much of it passed through to West Coast products. The weekly West Coast figures are still for the week ended December 11, and the next EIA weekly report covers the week ended December 18. News reports show crude higher again early on Thursday, December 17, with Brent near $87.75, up $1.57, and WTI near $79.85, up $1.51, citing the tanker attacks; those are intraday reports, not settlements. The reported attacks near Basra and in the Strait of Hormuz, and whether loadings and transits there are affected, are the main items in the news. The January WTI contract is close to expiry; when the front month switches to February the settlement in the table can move for that reason alone."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Goodman Macro: Commodities, December 17 (December 16 settlements, tanker attacks, inventories)",
+   "url": "https://www.goodman-macro.com/en/articles/20261217-commodities/"
+  },
+  {
+   "title": "HDFC Sky: Crude oil prices rise 1.7% as Middle East tensions escalate, December 17",
+   "url": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-17-2026-brent-crude-jumps-1-7percent-to-87-7-on-supply-fears"
+  },
+  {
+   "title": "Sunday Guardian: Brent crude nears $88 after fresh tanker attacks in the Strait of Hormuz, December 17",
+   "url": "https://sundayguardianlive.com/world/brent-crude-oil-price-today-17-december-2026-brent-crude-nears-88-after-fresh-tanker-attacks-in-the-strait-of-hormuz-will-prices-cross-100-per-barrel-check-goldman-sachs-latest-forecast-337370/"
+  },
+  {
+   "title": "FinanceFeeds: Oil price today, Brent rebounds after surprise US stock draw, December 16",
+   "url": "https://financefeeds.com/oil-price-today-brent-85-wednesday-rebounds-after-surprise-us-stock-draw-bull-90-bear-82/"
+  },
+  {
+   "title": "EIA Weekly Petroleum Status Report",
+   "url": "https://www.eia.gov/petroleum/supply/weekly/"
+  }
+ ],
+ "written": "2026-12-17",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 86.18,
+  "wti": 78.34,
+  "settle_date": "2026-12-16",
+  "la_gas": 265.0,
+  "la_dsl": 322.8,
+  "spot_date": "2026-12-15"
+ }
+}
