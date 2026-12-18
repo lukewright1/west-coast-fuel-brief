@@ -123,7 +123,7 @@ footer a,.sub a,td a{color:var(--brand)}
 <div class="wrap"><table id="stocks"></table></div>
 
 <h2>Retail prices</h2>
-<p class="sub">EIA weekly retail survey, $/gal including taxes.</p>
+<p class="sub">EIA weekly retail survey, $/gal including taxes. Shading on the latest price runs from the lowest (palest) to the highest (deepest) within each fuel.</p>
 <div class="wrap"><table id="retail"></table></div>
 
 <footer>
@@ -422,7 +422,10 @@ function renderRetail(rows){
   var t=$('retail');head(t,['Area','Week of','Latest','Week change','Year ago','Year change','Source']);
   [['Regular gasoline','EPMR',[['Y05LA','Los Angeles'],['Y05SF','San Francisco'],['Y48SE','Seattle'],['SCA','California'],['R50','West Coast (PADD 5)'],['NUS','U.S. average']]],
    ['On-highway diesel','EPD2D',[['SCA','California'],['R50','West Coast (PADD 5)'],['NUS','U.S. average']]]].forEach(function(g){
-    grp(t,g[0],7);g[2].forEach(function(a){weeklyRow(t,a[1],series(rows,function(r){return r.duoarea===a[0]&&r.product===g[1]}),3)});
+    grp(t,g[0],7);var heat=[];g[2].forEach(function(a){var r=weeklyRow(t,a[1],series(rows,function(r){return r.duoarea===a[0]&&r.product===g[1]}),3);if(r)heat.push([t.lastChild.children[2],r.L.v])});
+    /* mild heat shading of the latest price, lowest to highest within each fuel */
+    if(heat.length>1){var lo=Math.min.apply(null,heat.map(function(h){return h[1]})),hi=Math.max.apply(null,heat.map(function(h){return h[1]}));
+      heat.forEach(function(h){var f=hi>lo?(h[1]-lo)/(hi-lo):0;h[0].style.background='rgba(199,128,42,'+(0.05+0.33*f).toFixed(3)+')';h[0].title=(f===1?'Highest':f===0?'Lowest':'Between lowest and highest')+' of the '+g[0].toLowerCase()+' prices shown'})}
   });
 }
 
