@@ -56,12 +56,14 @@ footer a,.sub a,td a{color:var(--brand)}
  .wrap{overflow:visible}table{font-size:10.5px}th{font-size:10px;padding:5px 6px}td{padding:4.5px 6px}td:first-child{white-space:normal}
  #crfut tr:first-child{display:table-header-group}#crfut tr:nth-last-child(-n+3){break-before:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-/* printed page: our own footer in place of the browser's date, title and web address */
-@page{size:letter;margin:13mm 12mm 15mm;
- @top-left{content:""}@top-center{content:""}@top-right{content:""}
+/* printed page: our own running header and footer in place of the browser's date, title and web address.
+   Page 1 carries the full header, so its top boxes are blank; the date text is filled in by setPrintHead(). */
+@page{size:letter;margin:20mm 12mm 15mm;
+ @top-left{content:"West Coast Fuel Market Brief";font:700 11pt "Century Gothic",CenturyGothic,"URW Gothic",sans-serif;color:#0e4b43;vertical-align:bottom;padding-bottom:2mm;border-bottom:2px solid #0e4b43;margin-bottom:4mm}
+ @top-right{content:"";font:700 8.5pt "Century Gothic",CenturyGothic,"URW Gothic",sans-serif;color:#16242c;vertical-align:bottom;padding-bottom:2mm;border-bottom:2px solid #0e4b43;margin-bottom:4mm}
  @bottom-left{content:"West Coast Fuel Market Brief";font:8pt "Century Gothic",CenturyGothic,"URW Gothic",sans-serif;color:#5d6b73}
- @bottom-center{content:""}
  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "Century Gothic",CenturyGothic,"URW Gothic",sans-serif;color:#5d6b73}}
+@page:first{margin-top:13mm;@top-left{content:"";border:0}@top-right{content:"";border:0}}
 </style>
 </head>
 <body>
@@ -263,7 +265,7 @@ function mtd(m){var r=MAN.futlog.filter(function(x){return x.date.slice(0,7)===m
 function weekdays(m){var out=[],d=new Date(pd(m+'-01'));while(iso(d.getTime()).slice(0,7)===m){var wd=d.getUTCDay();if(wd>0&&wd<6)out.push(iso(d.getTime()));d=new Date(d.getTime()+DAY)}return out}
 function stamp(){
   var today=Date.now()-new Date().getTimezoneOffset()*6e4,lg=futlog(),latest=Math.max(LASTSPOT,lg[0]?pd(lg[0].date):0);
-  $('rptDate').textContent=latest?'Prices as of '+fd(latest,true):fd(today,true);
+  $('rptDate').textContent=latest?'Prices as of '+fd(latest,true):fd(today,true);setPrintHead();
   $('asof').textContent='Prepared '+fd(today)+(LASTSPOT?(D.snapshot?'; EIA prices from a fixed snapshot of '+fd(LASTSPOT):'; EIA spot prices through '+fd(LASTSPOT)):'');
   document.title='West Coast Fuel Market Brief '+iso(latest||today);
 }
@@ -561,6 +563,10 @@ function load(){
 }
 
 $('rptDate').textContent=fd(Date.now()-new Date().getTimezoneOffset()*6e4,true);
+function setPrintHead(){var st=$('pghead');if(!st){st=el('style',{id:'pghead'});document.head.appendChild(st)}
+  var txt=String($('rptDate').textContent||'').replace(/[\\"\n]/g,' ');
+  st.textContent='@page{@top-right{content:"'+txt+'"}}@page:first{@top-right{content:""}}'}
+window.addEventListener('beforeprint',setPrintHead);
 $('load').addEventListener('click',load);$('print').addEventListener('click',function(){window.print()});
 $('c5us').addEventListener('click',function(){C5.area='NUS';renderC5()});$('c5wc').addEventListener('click',function(){C5.area='R50';renderC5()});
 $('crmonth').addEventListener('change',function(){crMonth=this.value;renderCrFut()});
