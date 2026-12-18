@@ -51,7 +51,17 @@ ul.hl{margin:6px 0 0;padding-left:18px}ul.hl li{margin:4px 0}
 .sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
 footer{margin-top:28px;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted)}
 footer a,.sub a,td a{color:var(--brand)}
-@media print{body{background:#fff}.page{padding:0;max-width:none}.noprint{display:none!important}.manual input{border:0;background:none;padding:0}h2{break-after:avoid}table{break-inside:avoid}}
+@media print{body{background:#fff}.page{padding:0;max-width:none}.noprint{display:none!important}.manual input{border:0;background:none;padding:0}
+ h2,summary.h{break-after:avoid}.keep,table,tr,svg,footer,ul.hl li{break-inside:avoid}#crfut{break-inside:auto}p{orphans:3;widows:3}
+ .wrap{overflow:visible}table{font-size:10.5px}th{font-size:10px;padding:5px 6px}td{padding:4.5px 6px}td:first-child{white-space:normal}
+ #crfut tr:first-child{display:table-header-group}#crfut tr:nth-last-child(-n+3){break-before:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* printed page: our own footer in place of the browser's date, title and web address */
+@page{size:letter;margin:13mm 12mm 15mm;
+ @top-left{content:""}@top-center{content:""}@top-right{content:""}
+ @bottom-left{content:"West Coast Fuel Market Brief";font:8pt "Century Gothic",CenturyGothic,"URW Gothic",sans-serif;color:#5d6b73}
+ @bottom-center{content:""}
+ @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "Century Gothic",CenturyGothic,"URW Gothic",sans-serif;color:#5d6b73}}
 </style>
 </head>
 <body>
@@ -81,6 +91,7 @@ footer a,.sub a,td a{color:var(--brand)}
 <details id="dhl"><summary class="h" style="margin-top:10px;font-size:13px">Highlights from the data</summary>
 <ul class="hl" id="hl"><li class="na">Load data to generate highlights.</li></ul></details>
 
+<div class="keep">
 <h2>Brent and WTI crude futures: daily settlements</h2>
 <p class="sub">Front-month settlements from CME Group's <a href="https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil.settlements.html" target="_blank" rel="noopener">Brent</a> and <a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html" target="_blank" rel="noopener">WTI</a> settlement pages: the first contract month listed on each trade date. Days marked CME were read from those pages. Days marked Unverified are closes from a free quote site, shown as hollow points, and are replaced once the CME figure is read. Each recent row links to CME's page for that trade date; CME keeps only the five most recent dates.</p>
 <p class="sub" id="crsrc"></p>
@@ -88,9 +99,10 @@ footer a,.sub a,td a{color:var(--brand)}
 <div class="hero" id="crhero"></div>
 <div id="crchart"></div>
 <div class="legend"><span><i class="sw" style="background:var(--brent)"></i>Brent</span><span><i class="sw" style="background:var(--wti)"></i>WTI</span><span><i class="sw" style="background:var(--wti);opacity:.2;height:10px"></i>Shaded gap: WTI minus Brent, $/bbl</span><span>Hollow point: unverified</span></div>
+</div>
 <div class="wrap" style="margin-top:10px"><table class="manual" id="crfut"></table></div>
 
-<div id="c5wrap" style="display:none">
+<div id="c5wrap" class="keep" style="display:none">
 <h2>Crude oil stocks against the five-year range</h2>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
 <div><div id="c5title" style="font-size:14px;font-weight:700;color:var(--ink)"></div><div class="sub" id="c5sub" style="margin:2px 0 0"></div></div>
@@ -101,30 +113,42 @@ footer a,.sub a,td a{color:var(--brand)}
 <p class="sub" style="margin-top:2px">Data: U.S. Energy Information Administration, Weekly Petroleum Status Report. Shaded band: lowest to highest level for each week over the previous five years; the lines inside it are those years, lighter for earlier years (key above the chart; hover for each year's level). Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA, U.S. series</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTP51&amp;f=W" target="_blank" rel="noopener">EIA, West Coast series</a></p>
 </div>
 
+<section class="keep">
 <h2>Spot prices</h2>
 <p class="sub">Daily closing spot prices republished by EIA. These are physical spot prices, not CME futures settlements, and EIA posts them about one business day late. Products in cts/gal, crude in $/bbl. Low and high are the 30-day range of daily closes, not an intraday trading range. The Source link on each row opens EIA's own history for that exact series.</p>
 <div class="wrap"><table id="spot"></table></div>
+</section>
 
+<section class="keep">
 <h2>West Coast differentials</h2>
 <p class="sub">Los Angeles spot minus the reference shown, cts/gal. These are spot-to-spot spreads between different grades, not a NYMEX basis.</p>
 <div class="wrap"><table id="diff"></table></div>
+</section>
 
+<section class="keep">
 <h2>Los Angeles spot, last 90 days</h2>
 <div id="chart"></div>
 <div class="legend"><span><i class="sw" style="background:#0e4b43"></i>LA RBOB regular gasoline</span><span><i class="sw" style="background:#c7802a"></i>LA CARB diesel</span><span>Dotted: 10-day average</span><span>cts/gal</span></div>
 <p class="sub" style="margin-top:4px">Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=EER_EPMRR_PF4_Y05LA_DPG&amp;f=D" target="_blank" rel="noopener">EIA, Los Angeles RBOB regular gasoline spot</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=EER_EPD2DC_PF4_Y05LA_DPG&amp;f=D" target="_blank" rel="noopener">EIA, Los Angeles CARB diesel spot</a></p>
+</section>
 
+<section class="keep">
 <h2>California crude</h2>
 <p class="sub">EIA monthly surveys, plus weekly imports. First purchase prices are what buyers paid at the lease and run about two months behind. EIA has withheld the Midway-Sunset and Kern River field prices since late 2025, so the statewide average is shown. No free daily California posted price remains: Chevron and Plains stopped publishing theirs on January 1, 2025.</p>
 <div class="wrap"><table id="crude"></table></div>
+</section>
 
+<section class="keep">
 <h2>West Coast (PADD 5) supply</h2>
 <p class="sub">EIA Weekly Petroleum Status Report. Stocks in thousand barrels.</p>
 <div class="wrap"><table id="stocks"></table></div>
+</section>
 
+<section class="keep">
 <h2>Retail prices</h2>
 <p class="sub">EIA weekly retail survey, $/gal including taxes. Shading on the latest price runs from the lowest (palest) to the highest (deepest) within each fuel.</p>
 <div class="wrap"><table id="retail"></table></div>
+</section>
 
 <footer>
 Sources: U.S. Energy Information Administration open data (spot prices republished by EIA from LSEG/Refinitiv; Weekly Petroleum Status Report; Gasoline and Diesel Fuel Update; Petroleum Marketing Monthly) and CME Group settlement pages. Every figure on this page is loaded automatically; nothing is typed in. Not covered, because no free source can be read automatically: San Francisco and Pacific Northwest spot, West Coast jet fuel, renewable diesel, SAF, RINs, LCFS and Cap-and-Invest prices, Alaska North Slope spot, line space and paper differentials. This brief is compiled from public sources for information only and is not an industry price benchmark; do not use it to settle contracts.
