@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-18",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude rose for a second day on Thursday, December 17. Brent settled at $89.66, up $3.48 or 4.0%, and WTI settled at $81.51, up $3.17 or 4.0%; both are CME-confirmed. Over two sessions Brent has gained $6.49 (7.8%) and WTI $5.43 (7.1%) from Tuesday's lows for the month, which leaves Brent $0.52 (0.6%) and WTI $0.40 (0.5%) below the previous Thursday's settlements of $90.18 and $81.91, and $4.89 and $4.31 above the December 11 settlements. Month to date they are down $5.78 and $4.90. WTI's discount to Brent widened to $8.15 from $7.84 on Wednesday and $7.09 on Tuesday. News reports attribute the rise mainly to shipping risk in the Gulf: Iran was reported to have hit at least eight oil tankers across the region within 24 hours, described as the most in a single day since the war began at the end of February, including two tankers loading near Basra and one off Ras Al Khafji in Saudi Arabia, and a monitoring body reported another ship hit in the Strait of Hormuz on Thursday. The reports say the attacks have reached the ship-to-ship transfer areas that Gulf exporters use to move crude around Hormuz. They also cite a dollar that eased from a 20-month high, firmer equity markets, funds reducing short positions before year-end, and thin holiday liquidity that makes price swings larger. The same reports list factors on the other side: U.S. distillate stocks have risen for six straight weeks, Saudi loadings in the Gulf were reported at a three-week high, and one bank analyst quoted said a wider check of oil trade and supplies shows no meaningful disruption so far.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "The product and supply figures on this page have not updated since the December 16 note, so the Diesel, West Coast gasoline and West Coast crude supply sections are again not repeated. Los Angeles spot gasoline (265.00 cts/gal) and CARB diesel (322.80 cts/gal) are still for December 15, the day of crude's low; Brent has settled $6.49 higher since then, and the next spot rows will show how much of that passed through to West Coast products. The weekly West Coast figures are still for the week ended December 11, and the next EIA weekly report covers the week ended December 18. News reports show crude slightly lower early on Friday, December 18, with Brent near $89.08, down 0.65%, and WTI near $81.03, down 0.59%; those are intraday reports, not settlements. The tanker attacks, and whether loadings, ship-to-ship transfers and Hormuz transits are actually interrupted, remain the main items in the news; the IEA was reported to have put the fall in global oil supply in November at 2.3 million b/d. The WTI settlement in the table is reported as the January contract, which is close to expiry; when the front month switches to February the settlement can move for that reason alone."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Rigzone: Oil surges as Iran intensifies attacks, December 17 (December 17 settlements, dollar, positioning, distillate stocks)",
+   "url": "https://www.rigzone.com/news/wire/oil_surges_as_iran_intensifies_attacks-17-dec-2026-185345-article/?rss=true"
+  },
+  {
+   "title": "The National: Oil prices on pace for weekly gain as Iran escalates Hormuz attacks, December 18",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/18/oil-prices-on-pace-for-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/"
+  }
+ ],
+ "written": "2026-12-18",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 89.66,
+  "wti": 81.51,
+  "settle_date": "2026-12-17",
+  "la_gas": 265.0,
+  "la_dsl": 322.8,
+  "spot_date": "2026-12-15"
+ }
+}
