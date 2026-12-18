@@ -51,7 +51,8 @@ ul.hl{margin:6px 0 0;padding-left:18px}ul.hl li{margin:4px 0}
 .sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
 footer{margin-top:28px;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted)}
 footer a,.sub a,td a{color:var(--brand)}
-@media print{body{background:#fff}.page{padding:0;max-width:none}.noprint{display:none!important}.manual input{border:0;background:none;padding:0}
+.printonly{display:none}
+@media print{.printonly{display:block}body{background:#fff}.page{padding:0;max-width:none}.noprint{display:none!important}.manual input{border:0;background:none;padding:0}
  h2,summary.h{break-after:avoid}.keep,table,tr,svg,footer,ul.hl li{break-inside:avoid}#crfut{break-inside:auto}p{orphans:3;widows:3}
  .wrap{overflow:visible}table{font-size:10.5px}th{font-size:10px;padding:5px 6px}td{padding:4.5px 6px}td:first-child{white-space:normal}
  #crfut tr:first-child{display:table-header-group}#crfut tr:nth-last-child(-n+3){break-before:avoid}
@@ -106,12 +107,22 @@ footer a,.sub a,td a{color:var(--brand)}
 
 <div id="c5wrap" class="keep" style="display:none">
 <h2>Crude oil stocks against the five-year range</h2>
+<div class="noprint">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
 <div><div id="c5title" style="font-size:14px;font-weight:700;color:var(--ink)"></div><div class="sub" id="c5sub" style="margin:2px 0 0"></div></div>
 <div class="noprint"><button id="c5wc" class="ghost" style="padding:4px 12px;font-size:12px">West Coast</button><button id="c5us" class="ghost" style="padding:4px 12px;font-size:12px;margin-left:-1px">U.S.</button></div>
 </div>
 <div id="c5leg" style="display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12px;color:var(--muted,#5d6b73)"></div>
 <div id="c5chart" style="position:relative;margin-top:6px"></div>
+</div>
+<div class="printonly">
+<div class="keep" style="margin-top:0px"><div id="c5titlep1" style="font-size:14px;font-weight:700;color:var(--ink)"></div><div class="sub" id="c5subp1" style="margin:2px 0 0"></div>
+<div id="c5legp1" style="display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12px;color:var(--muted,#5d6b73)"></div>
+<div id="c5chartp1" style="position:relative;margin-top:6px"></div></div>
+<div class="keep" style="margin-top:16px"><div id="c5titlep2" style="font-size:14px;font-weight:700;color:var(--ink)"></div><div class="sub" id="c5subp2" style="margin:2px 0 0"></div>
+<div id="c5legp2" style="display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12px;color:var(--muted,#5d6b73)"></div>
+<div id="c5chartp2" style="position:relative;margin-top:6px"></div></div>
+</div>
 <p class="sub" style="margin-top:2px">Data: U.S. Energy Information Administration, Weekly Petroleum Status Report. Shaded band: lowest to highest level for each week over the previous five years; the lines inside it are those years, lighter for earlier years (key above the chart; hover for each year's level). Source data: <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA, U.S. series</a> &middot; <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTP51&amp;f=W" target="_blank" rel="noopener">EIA, West Coast series</a></p>
 </div>
 
@@ -457,9 +468,10 @@ function renderRetail(rows){
 
 /* ---------- commercial crude stocks against the previous five-year range ---------- */
 var C5={rows:null,area:'R50'};
-function renderC5(){
+function renderC5(){drawC5(C5.area,'');drawC5('R50','p1');drawC5('NUS','p2')}
+function drawC5(area,sfx){
   var rows=C5.rows;if(!rows)return;
-  var S=series(rows,function(r){return r.duoarea===C5.area}).map(function(p){return{t:p.t,v:p.v/1000}});if(S.length<60){$('c5wrap').style.display='none';return}
+  var S=series(rows,function(r){return r.duoarea===area}).map(function(p){return{t:p.t,v:p.v/1000}});if(S.length<60){$('c5wrap').style.display='none';return}
   $('c5wrap').style.display='block';
   var lastP=S[S.length-1],yr=new Date(lastP.t).getUTCFullYear(),byYear={};
   S.forEach(function(p){var y=new Date(p.t).getUTCFullYear();(byYear[y]=byYear[y]||[]).push({d:(p.t-Date.UTC(y,0,1))/DAY,v:p.v,t:p.t})});
@@ -468,17 +480,17 @@ function renderC5(){
   var grid=[];for(var d=0;d<=365;d+=3.5)grid.push(d);
   function poly(pp){return pp.map(function(q,i){return(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)}).join('')}
   var band=grid.map(function(d){var vs=prevYears.map(function(y){return atDay(byYear[y],d)});return{d:d,lo:Math.min.apply(null,vs),hi:Math.max.apply(null,vs),avg:vs.reduce(function(a,b){return a+b},0)/vs.length}});
-  var cur=byYear[yr]||[],name=C5.area==='NUS'?'U.S.':'West Coast (PADD 5)';
-  $('c5title').textContent=name+' commercial crude oil stocks';
-  $('c5sub').textContent='Million barrels \u00b7 week ending '+fd(lastP.t)+(prevYears.length?' \u00b7 against '+prevYears[0]+'\u2013'+prevYears[prevYears.length-1]:'');
+  var cur=byYear[yr]||[],name=area==='NUS'?'U.S.':'West Coast (PADD 5)';
+  $('c5title'+sfx).textContent=name+' commercial crude oil stocks';
+  $('c5sub'+sfx).textContent='Million barrels \u00b7 week ending '+fd(lastP.t)+(prevYears.length?' \u00b7 against '+prevYears[0]+'\u2013'+prevYears[prevYears.length-1]:'');
   [['c5us','NUS'],['c5wc','R50']].forEach(function(b){var on=C5.area===b[1],e=$(b[0]);e.style.background=on?'var(--brand)':'#fff';e.style.color=on?'#fff':'var(--brand)'});
-  var RAMP=['#c9d6de','#a6bccb','#7f9fb5','#5a829d','#3a6584'],leg=$('c5leg');leg.innerHTML='';
+  var RAMP=['#c9d6de','#a6bccb','#7f9fb5','#5a829d','#3a6584'],leg=$('c5leg'+sfx);leg.innerHTML='';
   function sw(c,w,t,bold){var i=el('span');i.style.cssText='display:inline-block;width:22px;height:0;border-top:'+w+'px solid '+c+';vertical-align:middle;margin-right:6px';var o=el('span',null,[i,bold?el('b',{text:t}):t]);o.style.whiteSpace='nowrap';leg.appendChild(o)}
   prevYears.forEach(function(y,i){sw(RAMP[i+5-prevYears.length],2,String(y))});sw('#12324a',3,String(yr),1);
   if(prevYears.length){var n=el('span',{text:'Lighter line = earlier year'});n.style.whiteSpace='nowrap';leg.appendChild(n)}
   var all=cur.map(function(p){return p.v});band.forEach(function(b){all.push(b.lo,b.hi)});
   var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),st=[1,2,5,10,20,25,50,100].filter(function(x){return(hi-lo)/x<=4})[0]||200;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
-  var box=$('c5chart'),ns='http://www.w3.org/2000/svg',W=900,H=300,L=46,R=92,T=12,B=28;box.innerHTML='';
+  var box=$('c5chart'+sfx),ns='http://www.w3.org/2000/svg',W=900,H=300,L=46,R=92,T=12,B=28;box.innerHTML='';
   var svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');svg.setAttribute('role','img');svg.setAttribute('aria-label',name+' commercial crude oil stocks this year against the previous five-year range');
   function add(tag,a,txt){var e=document.createElementNS(ns,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
   function X(d){return L+d/365*(W-L-R)}function Y(v){return T+(hi-v)/(hi-lo)*(H-T-B)}
@@ -493,7 +505,7 @@ function renderC5(){
   if(cur.length>1)add('path',{fill:'none',stroke:'#12324a','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round',d:smoothPath(cur.map(function(p){return[X(p.d),Y(p.v)]}))});
   var e=cur[cur.length-1];if(e){add('circle',{cx:X(e.d),cy:Y(e.v),r:5,fill:'#12324a',stroke:'#fff','stroke-width':2});
     add('text',{x:X(e.d)+12,y:Y(e.v)+2,'font-size':15,'font-weight':700,fill:'#16242c'},num(e.v,1));add('text',{x:X(e.d)+12,y:Y(e.v)+17,'font-size':11,fill:'#5d6b73'},fd(e.t))}
-  var tip=el('div',{id:'c5tip'});tip.style.cssText='position:absolute;top:4px;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(22,36,44,.12);padding:7px 10px;font-size:12px;line-height:1.55;white-space:nowrap;display:none;border-radius:4px;z-index:2';box.appendChild(tip);
+  var tip=el('div',{id:'c5tip'+sfx});tip.style.cssText='position:absolute;top:4px;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(22,36,44,.12);padding:7px 10px;font-size:12px;line-height:1.55;white-space:nowrap;display:none;border-radius:4px;z-index:2';box.appendChild(tip);
   cur.forEach(function(p,i){var x0=i?(X(cur[i-1].d)+X(p.d))/2:L,x1=i<cur.length-1?(X(p.d)+X(cur[i+1].d))/2:X(p.d)+10,b=band.reduce(function(a,q){return Math.abs(q.d-p.d)<Math.abs(a.d-p.d)?q:a},band[0]);
     var z=add('rect',{x:x0,y:T,width:Math.max(x1-x0,2),height:H-T-B,fill:'transparent'});
     z.addEventListener('mouseenter',function(){guide.setAttribute('x1',X(p.d));guide.setAttribute('x2',X(p.d));guide.setAttribute('visibility','visible');tip.innerHTML='';
