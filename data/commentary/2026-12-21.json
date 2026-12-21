@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-21",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude was mixed on Friday, December 18. Brent settled at $90.02, up $0.36 or 0.4%, a third straight gain, while WTI settled at $81.25, down $0.26 or 0.3%. These figures are marked unverified: they come from a free quote site and have not yet been confirmed against CME, and one news report gives the Brent settlement as $90.01. For the week Brent rose $5.25 (6.2%) and WTI $4.05 (5.2%) from the December 11 settlements of $84.77 and $77.20, and from Tuesday's lows for the month they are up $6.85 (8.2%) and $5.17 (6.8%). Month to date they are down $5.42 and $5.16. WTI's discount to Brent widened again, to $8.77 from $8.15 on Thursday and $7.57 a week earlier. News reports describe Friday's trading as mixed after gains of about 3% on Wednesday and 4% on Thursday, with attacks on oil tankers in the Gulf still the main support and thin holiday liquidity enlarging the swings. On the other side the reports cite expectations of a global supply surplus in 2027, rising U.S. gasoline stocks, and a bank estimate that Middle East crude exports are running at about 110% of pre-war levels despite the attacks.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "The product and supply figures on this page have not updated since the December 16 note, so the Diesel, West Coast gasoline and West Coast crude supply sections are again not repeated. Los Angeles spot gasoline (265.00 cts/gal) and CARB diesel (322.80 cts/gal) are still for December 15, the day of crude's low; Brent has settled $6.85 higher since then, and the next spot rows will show how much of that passed through to West Coast products. The weekly West Coast figures are still for the week ended December 11, and the EIA weekly report covering the week ended December 18 is the next one due. News reports show crude slightly higher early on Monday, December 21, with Brent near $90.57, up 0.6%; those are intraday reports, not settlements. The reports say more tankers were attacked over the weekend as Iran widened its campaign against vessels used for ship-to-ship crude transfers, and that a pier near the refinery at Saudi Arabia's Red Sea port of Jazan was attacked, while most Gulf producers kept shipments near pre-war levels last week. They also cite the IEA's December forecast of 2027 world oil production of 106.9 million b/d, about 2.5 million b/d above projected demand. The January WTI contract is reported to expire on Monday, December 21, with February already the more actively traded month; it was quoted near $81.09 against $81.58 for January in early trading, so the WTI settlement in the table can move for that reason alone when the front month switches. Friday's settlements also remain to be confirmed against CME."
+  }
+ ],
+ "sources": [
+  {
+   "title": "EnergyNow: Oil prices rebound more than 5% this week as Middle East tanker attacks renew supply concerns, December 18 (December 18 settlements, weekly change, export estimate)",
+   "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+  },
+  {
+   "title": "The Nation: Brent rises 0.6% on Dec 21 as Iran steps up tanker attacks, December 21 (early Monday prices, weekend attacks, WTI contract expiry, IEA forecast)",
+   "url": "https://www.nationthailand.com/news/world/40074861"
+  }
+ ],
+ "written": "2026-12-21",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 90.02,
+  "wti": 81.25,
+  "settle_date": "2026-12-18",
+  "la_gas": 265.0,
+  "la_dsl": 322.8,
+  "spot_date": "2026-12-15"
+ }
+}
