@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-22",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude rose on Monday, December 21. Brent settled at $90.61, up $0.59 or 0.7%, its fourth straight gain and its highest settlement since December 8, and WTI settled at $81.94, up $0.69 or 0.8%. Both figures are marked unverified: they come from a free quote site and have not yet been confirmed against CME, although news reports give the same settlements. The WTI figure is the January contract, which expired on Monday; reports put the February contract, now the front month, at $81.67, up 1.2%. Against the previous Monday's settlements of $84.78 and $77.52, Brent is up $5.83 (6.9%) and WTI $4.42 (5.7%), and from the December 15 lows for the month they are up $7.44 (8.9%) and $5.86 (7.7%). Month to date they are down $4.83 and $4.47. WTI's discount to Brent narrowed slightly to $8.67 from $8.77 on Friday, against $7.26 a week earlier. News reports attribute the gain to continued attacks on shipping and port facilities in the Middle East, including a tanker hit in the Gulf of Oman on Monday and a strike on a pier at Saudi Arabia's Red Sea port of Jazan on Sunday, in thin trading ahead of the Christmas holiday. The reports say gains were limited by expectations of a global supply surplus in 2027 and by the fact that Gulf producers have so far kept shipments near pre-war levels.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "The product and supply figures on this page have not updated since the December 16 note, so the Diesel, West Coast gasoline and West Coast crude supply sections are again not repeated. Los Angeles spot gasoline (265.00 cts/gal) and CARB diesel (322.80 cts/gal) are still for December 15, the day of crude's low; Brent has settled $7.44 higher since then, and the next spot rows will show how much of that passed through to West Coast products. The weekly West Coast figures are still for the week ended December 11 and the retail prices for December 14; a news report says the EIA weekly report with inventories for the week ended December 18 is due on Wednesday, December 23. The WTI settlement in the table will switch to the February contract with the next row. Because February settled at $81.67 on Monday against $81.94 for the expiring January contract, $0.27 of the next day-on-day change in the table reflects the contract switch rather than a price move. News reports show crude higher early on Tuesday, December 22, with February Brent near $92.20, up 1.8%, and February WTI near $83.01, up 1.6%, after an overnight dip; those are intraday reports, not settlements. The reports cite further tanker incidents around the Strait of Hormuz, including an unconfirmed Iranian claim that two tankers struck mines, set against data showing Saudi crude exports at 6.27 million b/d in October, an eight-month high. The February Brent contract is reported to expire at the end of December, with March settling at $88.59 on Monday, so the Brent figure in the table will also step to a different contract month soon. Friday's and Monday's settlements remain to be confirmed against CME."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Rigzone (Bloomberg): Oil Extends Gains as Supply Risks Mount, December 21 (December 21 settlements, February WTI, reasons for the move)",
+   "url": "https://www.rigzone.com/news/wire/oil_extends_gains_as_supply_risks_mount-21-dec-2026-185368-article/"
+  },
+  {
+   "title": "Global Oil Shock: Brent Crude Price: $90.61 Close, Tanker Hit Off Oman, December 21 (settlements by contract month, shipping and port incidents)",
+   "url": "https://globaloilshock.com/en/news/brent-90-61-close-tanker-hit-off-oman-21-december-2026/"
+  },
+  {
+   "title": "The Company Chronicle: Oil erases an early dip as Gulf tanker attacks mount, lifting Brent above $92, December 22 (early Tuesday prices, Saudi exports, EIA report timing, Brent contract expiry)",
+   "url": "https://thecompanychronicle.com/story/oil-prices-rise-hormuz-tanker-risk-diesel-december-22-2026"
+  }
+ ],
+ "written": "2026-12-22",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 90.61,
+  "wti": 81.94,
+  "settle_date": "2026-12-21",
+  "la_gas": 265.0,
+  "la_dsl": 322.8,
+  "spot_date": "2026-12-15"
+ }
+}
