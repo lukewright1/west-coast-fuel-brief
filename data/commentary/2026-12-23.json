@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-23",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude rose sharply on Tuesday, December 22. Brent settled at $93.90, up $3.29 or 3.6%, its fifth straight gain and its highest settlement since December 2, and WTI settled at $84.34. Both figures are marked unverified: they come from a free quote site and have not yet been confirmed against CME, although news reports give the same settlements. The WTI row has switched to the February contract, so the $2.40 (2.9%) change from Monday's row of $81.94, which was the expired January contract, understates the move; reports put February WTI up $2.67 or 3.3% from $81.67. From the December 15 lows for the month Brent is up $10.73 (12.9%) and WTI $8.26 (10.9%), and against the December 1 settlements they are down $1.54 and $2.07. WTI's discount to Brent widened to $9.56 from $8.67 in Monday's table, or from $8.94 on a February-to-February basis, the widest of the month. News reports attribute the gain to a further escalation of attacks on Gulf shipping and energy sites: vessels were hit off Khor Fakkan in the UAE and at and near Basra in Iraq, Houthi forces claimed strikes on Saudi energy facilities, and Iran's Revolutionary Guards said four tankers were on fire near the Strait of Hormuz, a claim the reports could not confirm. The reports add that thin pre-holiday trading amplified the move and that physical supply has not tightened, with Gulf shipments described as close to their levels before the conflict.",
+   "lead": true
+  },
+  {
+   "title": "Diesel",
+   "text": "The only product figures to update are the weekly retail prices, for the week of December 21, which still reflect the fall in crude to its December 15 low rather than the rebound since. California diesel averaged $6.293 a gallon, down 22.9 cts on the week and 114.3 cts in four weeks, the lowest since July. The West Coast average fell 21.4 cts to $5.680 and the U.S. average fell 22.9 cts to $4.786, also the lowest since July. The weekly declines were smaller than the previous week's 42.0 cts in California and 27.1 cts nationally. California is 34% above a year ago and the U.S. average 35% above. California's premium to the U.S. average was unchanged on the week at 150.7 cts. Los Angeles spot CARB diesel (322.80 cts/gal) is still for December 15. News reports put NYMEX January heating oil at $3.4213 a gallon on Tuesday, up 2.9% on the day; that is a New York Harbor futures price, not a West Coast figure."
+  },
+  {
+   "title": "West Coast gasoline",
+   "text": "Retail gasoline kept falling at a slower pace than diesel. California regular averaged $4.988 a gallon in the week of December 21, down 6.3 cts on the week and 28.6 cts in four weeks; it is below $5 for the first time since March and 22% above a year ago. The West Coast average fell 7.2 cts to $4.439 and the U.S. average fell 6.9 cts to $3.324. Los Angeles averaged $4.938, down 6.6 cts, San Francisco $5.069, down 2.1 cts, and Seattle $4.368, down 5.5 cts. Los Angeles spot gasoline (265.00 cts/gal) is still for December 15, and the West Coast stock and refinery figures are still for the week ended December 11. News reports put NYMEX January RBOB at $2.5033 a gallon on Tuesday, up 1.3%, a smaller gain than crude or heating oil."
+  },
+  {
+   "title": "What to watch",
+   "text": "News reports show crude giving back most of Tuesday's gain early on Wednesday, December 23, with February Brent between about $90.50 and $91.40 and February WTI between about $81.50 and $82.00, each roughly 3% lower; those are intraday reports, not settlements. The reports attribute the drop to a statement by President Trump on Tuesday that there was no immediate plan for new action against Iran, to a stronger dollar, and to an industry (API) estimate that U.S. crude stocks rose 2.48 million barrels in the week ended December 18, where analysts polled by Reuters had expected a fall of about 0.8 million. They also carry a further Iranian claim, not confirmed by U.S. or U.K. maritime authorities, that three tankers struck mines in the Strait of Hormuz early Wednesday. The EIA weekly report for the week ended December 18 is due at 10:30 a.m. Eastern on Wednesday and will bring the first West Coast stock, refinery and import figures since those for December 11; the last report showed a 2.07 million barrel draw in U.S. crude stocks. The spot prices on this page have not moved past December 15, so they do not yet show any of the $10.73 rise in Brent since then. U.S. markets are reported to close early on Thursday, December 24, and to be shut on Friday, December 25, and the February Brent contract is reported to expire on December 30, with March settling at $91.34 on Tuesday, $2.56 below February, so the Brent row will step to a different contract month soon. The settlements for December 18, 21 and 22 remain to be confirmed against CME."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Global Oil Shock: Brent Crude Price: $93.90 Close as Tanker Attacks Spread, December 22 (settlements by contract month, shipping and energy-site incidents, NYMEX product settlements, API estimate, EIA timing, early Wednesday prices)",
+   "url": "https://globaloilshock.com/en/news/brent-crude-price-tankers-hit-iraq-uae-22-december-2026/"
+  },
+  {
+   "title": "Cornerstone Futures: Morning Highlights: Brent Slides Through $91 as Trump Shelves Immediate Iran Strikes and API Shows a Crude Build, December 23 (early Wednesday prices and reasons)",
+   "url": "https://www.cornerstonefuturesllc.com/post/morning-highlights-brent-slides-through-91-as-trump-shelves-immediate-iran-strikes-and-api-shows-a"
+  },
+  {
+   "title": "Invezz: Oil price today, December 23 (midday prices, API estimate, mine claim, EIA timing and prior draw, holiday schedule)",
+   "url": "https://invezz.com/news/2026/12/23/oil-price-today-brent-holds-near-91-midday-hormuz-mines-eia-trump/"
+  },
+  {
+   "title": "EIA Gasoline and Diesel Fuel Update",
+   "url": "https://www.eia.gov/petroleum/gasdiesel/"
+  }
+ ],
+ "written": "2026-12-23",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 93.9,
+  "wti": 84.34,
+  "settle_date": "2026-12-22",
+  "la_gas": 265.0,
+  "la_dsl": 322.8,
+  "spot_date": "2026-12-15"
+ }
+}
