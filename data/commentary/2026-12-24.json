@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-24",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude gave back almost all of Tuesday's gain on Wednesday, December 23. Brent settled at $90.65, down $3.25 or 3.5%, ending a run of five straight gains, and WTI settled at $81.29, down $3.05 or 3.6%. Both figures are marked unverified: they come from a free quote site and have not yet been confirmed against CME, although news reports give the same February-contract settlements. Brent is up $4.47 (5.2%) from a week earlier and $7.48 (9.0%) from its December 15 low for the month, and down $4.79 (5.0%) from the December 1 settlement; WTI is up $2.95 (3.8%) on the week, a comparison that spans the switch from the January to the February contract, up $5.21 (6.8%) from December 15 and down $5.12 (5.9%) from December 1. WTI's discount to Brent narrowed to $9.36 from $9.56 on Tuesday, still wider than the $8.67 in Monday's table. News reports attribute the fall to President Trump's statement that there is no immediate plan for new action against Iran, to a firmer dollar, and to the EIA's report of a 0.8 million barrel rise in U.S. crude stocks where analysts had expected a fall. The fall came even though attacks on shipping continued: Iraq's government said three tankers were hit south of Basra on Wednesday, with accounts differing on whether exports were interrupted, and Iran's Revolutionary Guards again claimed that tankers had struck mines near the Strait of Hormuz, which the reports could not confirm. The reports add that pre-holiday trading was thin and that crude loadings from the Gulf have so far held up.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "Only the crude settlements have updated since the previous note. The Los Angeles and other spot prices on this page are still for December 22, when Brent settled at $93.90, so they do not yet reflect Wednesday's fall in crude; Los Angeles CARB diesel stands at 401.30 cts/gal after its 51.90 cts one-day rise and Los Angeles gasoline at 286.90 cts/gal. The next spot rows will show whether that diesel move holds; news reports put January NYMEX heating oil down 3.9% on Wednesday at $3.2865 a gallon and January RBOB down 1.0% at $2.4771. The weekly EIA supply figures (week ended December 18) and retail prices (week of December 21) are also unchanged from the previous note, and the Diesel, West Coast gasoline and West Coast crude supply sections are omitted today for that reason. News reports show crude little changed early on Thursday, December 24: at 7:02 a.m. Eastern, Brent was reported at $90.66, up $0.01, and WTI at $81.13, down $0.16; those are intraday reports, not settlements. The same reports say the U.K. maritime authority confirmed two anchored tankers were struck off Oman on Thursday, one with casualties, and that Houthi claims of hits on Saudi energy facilities remain unconfirmed. Thursday is a shortened session, with NYMEX energy reported to settle at 1:30 p.m. Eastern, markets are shut on Friday, December 25, and trading is reported to resume on Sunday evening, so any news over the holiday will first show in Monday's settlement row. The gap between the February and March Brent contracts was reported at about $2.29 on Wednesday, with March settling at $88.45, so the Brent row will step down when it moves to the March contract. The settlements for December 18, 21, 22 and 23 remain to be confirmed against CME."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Global Oil Shock: Brent Crude Price: $90.65 Close as Tankers Are Hit Off Iraq, December 23 (settlements by contract month, reasons, shipping incidents, NYMEX product settlements, holiday schedule)",
+   "url": "https://globaloilshock.com/en/news/brent-crude-price-trump-iran-tankers-basra-23-december-2026/"
+  },
+  {
+   "title": "Bloomberg via Rigzone: Oil Falls as Trump Eases Iran Strike Fears, December 23 (settlements, reasons, thin trading, Gulf loadings)",
+   "url": "https://www.rigzone.com/news/wire/oil_falls_as_trump_eases_iran_strike_fears-23-dec-2026-185394-article/"
+  },
+  {
+   "title": "Cornerstone Futures: Morning Highlights: Brent Holds Above $90 Into Christmas as Tanker Attacks Reach the Transfer Hubs, December 24 (early Thursday prices, incidents off Oman and Basra, Brent spread, NYMEX holiday hours)",
+   "url": "https://www.cornerstonefuturesllc.com/post/morning-highlights-brent-holds-above-90-into-christmas-as-tanker-attacks-reach-the-transfer-hubs"
+  },
+  {
+   "title": "EnergyNow: Oil Prices Stabilize in Christmas Eve Trading After Sharp Selloff as Middle East Supply Risks Persist, December 24 (settlements, EIA crude stocks against expectations)",
+   "url": "https://energynow.com/2026/12/the-day-before-christmas-oil-prices-stabilize-in-christmas-eve-trading-after-sharp-selloff-as-middle-east-supply-risks-persist/"
+  }
+ ],
+ "written": "2026-12-24",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 90.65,
+  "wti": 81.29,
+  "settle_date": "2026-12-23",
+  "la_gas": 286.9,
+  "la_dsl": 401.3,
+  "spot_date": "2026-12-22"
+ }
+}
