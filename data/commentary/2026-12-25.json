@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-25",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Crude was little changed in Thursday's holiday-shortened session, December 24, and the two benchmarks moved in opposite directions. Brent settled at $90.80, up $0.15 or 0.2%, and WTI settled at $80.93, down $0.36 or 0.4%. Both figures are marked unverified: they come from a free quote site and have not yet been confirmed against CME, although news reports give the same February-contract settlements. Brent is up $1.14 (1.3%) from a week earlier and $0.78 (0.9%) from the previous Friday, up $7.63 (9.2%) from its December 15 low for the month, and down $4.64 (4.9%) from the December 1 settlement; WTI is down $0.58 (0.7%) from a week earlier and $0.32 (0.4%) from the previous Friday, up $4.85 (6.4%) from December 15 and down $5.48 (6.3%) from December 1. WTI's discount to Brent widened to $9.87 from $9.36 on Wednesday, the widest in this month's table. News reports say both benchmarks traded lower for most of the session, on President Trump's statement earlier in the week that there is no immediate plan for new action against Iran, on the 0.8 million barrel rise in U.S. crude stocks reported on Wednesday and on light pre-holiday volume, and that Brent turned higher late in the day. The same reports describe further attacks on shipping on Thursday: the U.K. maritime authority reported a tanker struck at anchor north of Sohar with casualties, a projectile hit on a tug tied to an anchored tanker off Shinas, and an attack on a tanker near Khasab as it left the Strait of Hormuz; India's shipping minister said a tanker hit off Shinas had three crew injured and two missing. Iranian claims that seven tankers struck mines near the strait were not independently confirmed in those reports. One report, citing ship-tracking data, puts crude flows through the strait at about 70% of the pre-war level over the seven days to December 22.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "Only the crude settlements have updated since the previous note. Markets are shut today, Friday, December 25, so there will be no new settlement row until Monday's session is recorded; electronic trading is reported to reopen on Sunday evening, and any news over the holiday will first show in Monday's row. The Los Angeles and other spot prices on this page are still for December 22, when Brent settled at $93.90, so they do not yet reflect the fall in crude since then; Los Angeles CARB diesel stands at 401.30 cts/gal after its 51.90 cts one-day rise and Los Angeles gasoline at 286.90 cts/gal. The next spot rows will show whether that diesel move holds. The weekly EIA supply figures (week ended December 18) and retail prices (week of December 21) are also unchanged, and the Diesel, West Coast gasoline and West Coast crude supply sections are omitted again today for that reason. One news report lists the next EIA weekly petroleum report for Wednesday, December 30, its usual day. News reports put the March Brent contract at $88.22 on Thursday, $2.58 below February, and one says the February contract expires on December 30, which this note has not checked against the exchange; the Brent row will step down by about that gap when it moves to March. The same reports say Kuwait's army reported its air defenses engaging drones on Thursday and that Houthi claims of hits on Saudi energy facilities remain unconfirmed. The settlements for December 18, 21, 22, 23 and 24 remain to be confirmed against CME."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Global Oil Shock: Brent Crude Price: $90.80 Close as Tanker Is Hit Off Oman, December 24 (settlements by contract month, reasons, shipping incidents, holiday schedule, EIA report date)",
+   "url": "https://globaloilshock.com/en/news/brent-crude-price-tanker-hit-oman-kuwait-drones-24-december-2026/"
+  },
+  {
+   "title": "The National: Oil settles flat for the week even as Iran escalates ship attacks, December 25 (settlements, weekly change, reasons, shipping incidents, flows through the Strait of Hormuz)",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
+  },
+  {
+   "title": "The Company Chronicle: Oil barely moves as tankers are hit off Oman, December 24 (settlements, March Brent, reasons, incidents off Oman, Kuwait and Houthi claims)",
+   "url": "https://thecompanychronicle.com/story/oil-brent-wti-christmas-eve-settle-december-24-2026"
+  }
+ ],
+ "written": "2026-12-25",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 90.8,
+  "wti": 80.93,
+  "settle_date": "2026-12-24",
+  "la_gas": 286.9,
+  "la_dsl": 401.3,
+  "spot_date": "2026-12-22"
+ }
+}
