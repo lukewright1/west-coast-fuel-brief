@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-28",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "text": "Prices on this page have not updated since the previous note. The latest settlement row is still Thursday, December 24, when Brent settled at $90.80 and WTI at $80.93, leaving WTI's discount to Brent at $9.87; markets were shut on Friday, December 25, and no row for today's session has been recorded yet. Both figures remain marked unverified: they come from a free quote site and have not been confirmed against CME. On those figures Brent is up $1.14 from a week before that settlement and down $4.64 from December 1, and WTI is down $0.58 and $5.48 over the same periods. News reports describe a mixed weekend for the market that will set today's row. On the supply-risk side, the U.K. maritime authority reported a tanker hit by a projectile northeast of Jubail on Saturday, with a fire on board and the crew safe, and another struck on an inbound transit of the Strait of Hormuz on Friday; a further strike near Khasab was reported on Sunday. Iran's armed forces said on Sunday that four tankers had hit mines near the strait, which the reports say was not independently confirmed, and the Saudi-led coalition said a power transmission station in Jeddah was attacked. On the other side, reports citing Reuters and Axios say Washington has offered Iran direct talks and that Tehran had not replied as of Sunday. Those reports put February Brent at about $90.67 and WTI at about $81.35 in Monday's Asian trading, close to Thursday's settlements, after an early dip in Brent below $90; these are intraday quotes from news reports, not settlements.",
+   "lead": true
+  },
+  {
+   "title": "What to watch",
+   "text": "Nothing else on the page has changed either, so the Diesel, West Coast gasoline and West Coast crude supply sections are omitted again. The Los Angeles and other spot prices are still for December 22, with Los Angeles CARB diesel at 401.30 cts/gal and Los Angeles gasoline at 286.90 cts/gal; the weekly EIA supply figures are for the week ended December 18 and retail prices for the week of December 21. Today's settlement will be the first since December 24 and the first to take in the weekend's shipping incidents and the reported U.S. offer of talks. One news report lists the next EIA weekly petroleum report for Wednesday, December 30, and says the February Brent contract expires the same day, which this note has not checked against the exchange; the Brent row will then move to the March contract. The same report says exchanges are closed on Friday, January 1. Reports describe year-end trading volume as thin. The settlements for December 18, 21, 22, 23 and 24 remain to be confirmed against CME."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Global Oil Shock: Brent Crude Price: $90.80 Last Close; New Gulf Tanker Hit, December 27 (last settlements, weekend shipping incidents, Jeddah, Iranian mine claims, holiday schedule, contract expiry, EIA report date)",
+   "url": "https://globaloilshock.com/en/news/brent-crude-price-gulf-tanker-hit-jeddah-substation-27-december-2026/"
+  },
+  {
+   "title": "Eastern Herald: Oil Prices Today: Brent $90.67, WTI $81.35 (Dec 28) (Monday Asian quotes, reported U.S. offer of talks, Khasab incident)",
+   "url": "https://easternherald.com/market/oil-prices-today-brent-90-us-iran-talks-hormuz-attacks/"
+  },
+  {
+   "title": "HDFC Sky: Crude Oil Prices Today: Brent Rises to $91.1 a Barrel, December 28 (reported U.S. offer of talks, thin year-end trading)",
+   "url": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-28-2026-brent-crude-rises-0-3percent-to-91-1-as-middle-east-supply-risks-persist-despite-us-iran-diplomatic-push"
+  }
+ ],
+ "written": "2026-12-28",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 90.8,
+  "wti": 80.93,
+  "settle_date": "2026-12-24",
+  "la_gas": 286.9,
+  "la_dsl": 401.3,
+  "spot_date": "2026-12-22"
+ }
+}
