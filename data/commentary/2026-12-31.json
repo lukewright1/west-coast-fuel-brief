@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-31",
+ "byline": "Written by Claude (AI) from the figures on this page and the news reports listed below. Descriptive only; not trading or investment advice.",
+ "sections": [
+  {
+   "title": "Crude",
+   "lead": true,
+   "text": "Crude fell for a third session on Wednesday, December 30, in the largest one-day drop since December 23. Brent settled at $87.03, down $2.34 or 2.6% from Tuesday, and WTI settled at $76.36, down $2.57 or 3.3%. Both figures are marked unverified: they come from a free quote site and have not been confirmed against CME, although news reports listed below give the same settlements. Brent is the lowest since December 16 and WTI the lowest since December 15, only $0.28 above that day's low for the month. WTI again fell more than Brent, so its discount to Brent widened to $10.67 from $10.44, the widest in the table since at least the start of November. Brent is down $3.62 (4.0%) from a week earlier and $8.41 (8.8%) from December 1; WTI is down $4.93 (6.1%) and $10.05 (11.6%) over the same periods. News reports attribute the fall to the EIA's weekly report, which showed U.S. commercial crude stocks rising where analysts polled beforehand had expected a 2.1 million barrel draw, alongside lower refinery runs and expectations of a global supply surplus in 2027; Houthi claims of attacks on Saudi energy facilities did not hold prices up. Wednesday's Brent figure is the last settlement of the February contract, which expired that day. One report puts the March contract's Wednesday settlement at $84.32, which is $2.71 below February and $7.96 above WTI, so part of the wide spread in Wednesday's row reflects the expiring contract."
+  },
+  {
+   "title": "Diesel",
+   "text": "Spot rows on the page now run to Tuesday, December 29, and show the December 22 jump in Los Angeles CARB diesel fully reversed. Los Angeles CARB diesel was 327.30 cts/gal on December 29, down 4.5 cents on the day, 55.2 cents below December 24 and 74.0 cents below the 401.30 recorded on December 22; 50.7 cents of that decline came between December 24 and December 28, and the price is now the lowest since December 15. Gulf Coast ultra-low sulfur diesel fell 9.1 cents on December 29 to 282.50 cts/gal, the lowest in the page's spot history, which starts in mid-August, and New York Harbor diesel fell 9.1 cents to 298.50. The Los Angeles premium over the Gulf Coast was 44.8 cents on December 29, against 87.5 cents on December 24 and 31.5 cents on December 21, before the jump. West Coast distillate stocks rose 370,000 barrels in the week ended December 25 to 12.24 million barrels, the highest since February and 624,000 barrels above a year earlier. A news summary of the EIA report gives a 4.4 million barrel rise in U.S. distillate stocks for the same week."
+  },
+  {
+   "title": "West Coast gasoline",
+   "text": "Los Angeles spot gasoline (RBOB) was 295.00 cts/gal on December 29, down 2.8 cents on the day and 3.3 cents below December 24, but still 8.1 cents above December 22 after a 14.8 cent rise between December 23 and December 24. Gulf Coast conventional gasoline was 241.90 cts/gal, little changed over the same days, leaving Los Angeles 53.1 cents above the Gulf Coast compared with 36.5 cents on December 22. West Coast gasoline stocks fell for a fourth straight week, by 557,000 barrels to 25.40 million barrels in the week ended December 25. That is the lowest in the page's weekly history, which starts in November 2025, and 4.17 million barrels below a year earlier. West Coast refinery utilization was 91.6%, down from 92.2% the week before and above 79.6% a year earlier. Retail prices are unchanged from the previous note; the next weekly survey is for January 4."
+  },
+  {
+   "title": "West Coast crude supply",
+   "text": "The weekly EIA figures for the week ended December 25 arrived on Wednesday. West Coast (PADD 5) commercial crude stocks rose 3.01 million barrels to 44.89 million barrels, the highest since mid-September, though still 2.64 million barrels below a year earlier. Crude imports into the region rose 271,000 barrels a day to 1.278 million barrels a day, the most since the week ended December 4 and above the four-week average of 1.096 million. Refiner crude inputs slipped 45,000 barrels a day to 1.959 million barrels a day, so more crude arrived while slightly less was run. U.S. commercial crude stocks rose 4.96 million barrels to 428.3 million barrels, the highest since August, which means the West Coast accounted for about three-fifths of the national build."
+  },
+  {
+   "title": "What to watch",
+   "text": "Thursday, December 31, is the last trading day of the year and Friday is the New Year's Day holiday, so the next settlement after Thursday's will be for Monday, January 4. News reports show crude sharply higher on Thursday morning: one put February WTI at $81.12, up $4.76 or 6.2%, and March Brent at $89.46, up $5.14 or 6.1% from its Wednesday settlement, at 1130 GMT. Those are intraday quotes from news reports, not settlements. The reports attribute the rise to a newspaper account that the U.S. president is weighing a further round of strikes on Iran, with no final decision announced, together with Houthi claims of attacks on four sites in Saudi Arabia, a Saudi report of intercepting a missile from Yemen, a projectile strike on a tanker at a Red Sea refinery, and thin holiday trading. From Thursday the Brent row on this page will be the March contract, so its change from Wednesday's $87.03 will understate the day's move by roughly the $2.71 gap between the two contract months. The spot rows end on December 29 and do not yet reflect Wednesday's fall or Thursday's rise. The settlements for December 18, 21, 22, 23 and 30 remain to be confirmed against CME."
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Nation (Thailand): Oil falls 3% on Dec 30 as US crude stocks rise unexpectedly (Wednesday settlements and changes, EIA crude build and expectations, refinery runs, 2027 surplus expectations, Houthi claims)",
+   "url": "https://www.nationthailand.com/news/world/40075254"
+  },
+  {
+   "title": "CEOWORLD magazine: Oil Prices Fall as U.S. Crude Stocks Rise by 5 Million Barrels, December 31 (Wednesday settlements, EIA weekly figures including U.S. distillate stocks)",
+   "url": "https://ceoworld.biz/2026/12/31/oil-prices-fall-as-u-s-crude-stocks-rise-by-5-million-barrels/"
+  },
+  {
+   "title": "EnergyNow: Oil Prices Surge More Than 6% as Potential U.S. Strikes on Iran Fuel Supply Fears on Final Trading Day of 2026 (Thursday quotes, March Brent settlement for Wednesday, February Brent expiry, Saudi missile interception, holiday trading)",
+   "url": "https://energynow.com/2026/12/oil-prices-surge-more-than-6-as-potential-u-s-strikes-on-iran-fuel-supply-fears-on-final-trading-day-of-2026/"
+  },
+  {
+   "title": "Euronews: Oil prices jump more than 4% as crude heads for biggest annual gain in five years, December 31 (report on possible strikes on Iran, Houthi claims, tanker strike)",
+   "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-4-as-crude-heads-for-biggest-annual-gain-in-five-years"
+  },
+  {
+   "title": "EIA: Weekly Petroleum Status Report (week ended December 25)",
+   "url": "https://www.eia.gov/petroleum/supply/weekly/"
+  }
+ ],
+ "written": "2026-12-31",
+ "retrospective": false,
+ "snapshot": {
+  "brent": 87.03,
+  "wti": 76.36,
+  "settle_date": "2026-12-30",
+  "la_gas": 295.0,
+  "la_dsl": 327.3,
+  "spot_date": "2026-12-29"
+ }
+}
