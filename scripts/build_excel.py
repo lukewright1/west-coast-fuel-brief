@@ -21,7 +21,7 @@ GREY, GRID = "595959", "E3E7E9"
 MONEY = '_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)'
 
 
-def build(month, rows):
+def build(month, rows, latest):
     year, mon = int(month[:4]), int(month[5:])
     name = "%s %d" % (calendar.month_name[mon], year)
     days = [datetime.date(year, mon, d) for d in range(1, calendar.monthrange(year, mon)[1] + 1)]
@@ -59,6 +59,12 @@ def build(month, rows):
         ws.column_dimensions[letter].width = 9.5
         r = by.get(day.isoformat())
         if not r:
+            # a weekday before the latest settlement with no close is a market holiday:
+            # leave the price cells empty (the chart line runs across) and say so in the Source row
+            if day.isoformat() < latest:
+                src = ws.cell(row=6, column=col, value="Holiday")
+                src.font = Font(name=FONT, size=9, color="808080")
+                src.alignment = Alignment(horizontal="right")
             continue
         for row, key in ((3, "brent"), (4, "wti")):
             cell = ws.cell(row=row, column=col, value=r[key])
@@ -133,7 +139,7 @@ def build(month, rows):
             run.rPr = CharacterProperties(sz=1400, b=True, solidFill=GREY)
     chart.graphical_properties = GraphicalProperties(solidFill="FFFFFF", ln=LineProperties(noFill=True))  # no frame around the chart
     chart.plot_area.graphicalProperties = GraphicalProperties(noFill=True, ln=LineProperties(noFill=True))
-    chart.dispBlanksAs = "gap"
+    chart.display_blanks = "span"  # run the line across empty days (holidays) instead of breaking it
     ws.add_chart(chart, "A8")
 
     ws["A27"] = "Source: CME Group front-month settlements (first contract month listed for each trade date). Days marked Unverified in row 6 are closes from a free quote site, pending confirmation from CME."
@@ -147,8 +153,9 @@ def main():
     rows = json.load(open(os.path.join(ROOT, "data", "settlements.json")))["settlements"]
     os.makedirs(os.path.join(ROOT, "exports"), exist_ok=True)
     months = sorted({r["date"][:7] for r in rows})
+    latest = max(r["date"] for r in rows)
     for m in months[-2:]:  # current month and the one before it; older files are already final
-        print("built", os.path.basename(build(m, [r for r in rows if r["date"][:7] == m])))
+        print("built", os.path.basename(build(m, [r for r in rows if r["date"][:7] == m], latest)))
 
 
 if __name__ == "__main__":
