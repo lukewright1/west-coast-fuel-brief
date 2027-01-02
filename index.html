@@ -87,9 +87,10 @@ footer a,.sub a,td a{color:var(--brand)}
 <div id="cmt" style="display:none"><h2>Crude oil commentary <select id="cmtsel" aria-label="Commentary date" style="font:inherit;font-size:12px;font-weight:400;padding:2px 4px;margin-left:8px"></select> <button id="cmtprev" class="ghost noprint" style="padding:2px 9px;font-size:12px">Earlier</button> <button id="cmtnext" class="ghost noprint" style="padding:2px 9px;font-size:12px">Later</button></h2>
 <div class="wrap" id="cmtcmp" style="margin:8px 0 2px"></div>
 <p id="cmtlead" style="margin:8px 0 4px"></p>
+<div id="cmttop"></div>
 <p class="sub" id="cmtby" style="margin-bottom:2px"></p>
 <p class="sub" style="margin:2px 0">Crude references: <a href="https://www.energy.ca.gov/data-reports/energy-almanac/californias-petroleum-market/california-oil-refinery-cost-disclosure" target="_blank" rel="noopener">what California refiners pay for crude (CEC, monthly)</a> &middot; <a href="https://www.energy.ca.gov/data-reports/reports/weekly-fuels-watch" target="_blank" rel="noopener">California refinery crude inputs and stocks (CEC, weekly)</a> &middot; <a href="https://www.eia.gov/petroleum/supply/weekly/" target="_blank" rel="noopener">U.S. crude inventories (EIA, weekly)</a></p>
-<details id="cmtmore"><summary class="h" style="margin-top:10px;font-size:13px">More commentary: diesel, gasoline, West Coast supply</summary>
+<details id="cmtmore"><summary class="h" style="margin-top:10px;font-size:13px">More commentary: diesel, gasoline, West Coast supply, what to watch</summary>
 <div id="cmtbody"></div>
 <p class="sub" id="cmtsrc"></p></details></div>
 <details id="dhl"><summary class="h" style="margin-top:10px;font-size:13px">Highlights from the data</summary>
@@ -605,9 +606,11 @@ function renderCmt(){
   var secs=j.sections.slice(),li=0;secs.forEach(function(x,i){if(x.lead)li=i});var lead=secs.splice(li,1)[0];
   $('cmtlead').textContent=String(lead.text||'');
   $('cmtby').textContent=(j.retrospective?'Written afterwards, on '+fd(pd(j.written||j.date))+', with hindsight. ':'')+(j.byline||'');
-  var body=$('cmtbody');body.innerHTML='';
-  secs.forEach(function(x){body.appendChild(el('p',{style:'margin:8px 0'},[el('b',{text:x.title+'. '}),String(x.text||'')]))});
-  $('cmtmore').style.display=secs.length?'block':'none';
+  /* sections named below stay under the fold; any other (spread, U.S. news, international news, California refineries) shows under the lead */
+  var FOLD={'diesel':1,'west coast gasoline':1,'west coast crude supply':1,'what to watch':1};
+  var body=$('cmtbody'),top=$('cmttop'),nf=0;body.innerHTML='';top.innerHTML='';
+  secs.forEach(function(x){var f=FOLD[String(x.title||'').toLowerCase()];if(f)nf++;(f?body:top).appendChild(el('p',{style:'margin:8px 0'},[el('b',{text:x.title+'. '}),String(x.text||'')]))});
+  $('cmtmore').style.display=(nf||(j.sources||[]).length)?'block':'none';
   var src=$('cmtsrc');src.innerHTML='';
   (j.sources||[]).filter(function(x){return /^https:\/\//.test(x.url||'')}).forEach(function(x,i){src.appendChild(document.createTextNode(i?' \u00b7 ':'News sources: '));src.appendChild(el('a',{href:x.url,target:'_blank',rel:'noopener',text:x.title||x.url}))});
   /* then and now: only when an earlier date is selected */
