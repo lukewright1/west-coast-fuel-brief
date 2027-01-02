@@ -5,11 +5,27 @@
   {
    "title": "Crude",
    "lead": true,
-   "text": "Crude rebounded sharply on Thursday, December 31, the last trading day of 2026. Brent settled at $90.33 and WTI at $80.87, up $4.51 or 5.9% from Wednesday, which more than recovered Wednesday's $2.57 fall. Both figures are marked unverified: they come from a free quote site and have not been confirmed against CME, although the news reports listed below give the same settlements. The Brent row changed contract month: Wednesday's $87.03 was the final settlement of the expired February contract, and Thursday's figure is for March. Against the page's Wednesday row Brent is up $3.30 or 3.8%, but news reports give the like-for-like March move as a rise of $6.01 or 7.1% from $84.32. WTI's discount to Brent was $9.46, narrower than the $10.67 in Wednesday's row but wider than the $7.96 between March Brent and WTI that day, so on a like-for-like basis Brent gained more than WTI. Both benchmarks are the highest since December 24 and close to where they stood a week earlier, with Brent $0.47 (0.5%) and WTI $0.06 (0.1%) below that day. December ended with Brent $5.11 (5.4%) and WTI $5.54 (6.4%) below their December 1 settlements. News reports attribute Thursday's rise to accounts that the U.S. president is weighing a new round of strikes on Iran after a meeting with national security officials on December 30, with no decision announced, and to continued attacks on shipping in the Strait of Hormuz. One report puts the gain for 2026 at about 47% for Brent and more than 41% for WTI, the largest annual rises since 2021."
+   "text": "Crude rebounded sharply on Thursday, December 31, the last trading day of 2026: Brent settled at $90.33 and WTI at $80.87. WTI rose $4.51 or 5.9% from Wednesday, more than recovering that day's $2.57 fall. Both figures are marked unverified: they come from a free quote site and have not been confirmed against CME, although the news reports listed below give the same settlements. Both benchmarks are the highest since December 24, and December ended with Brent $5.11 (5.4%) and WTI $5.54 (6.4%) below their December 1 settlements. The sections under More commentary cover the Brent contract change, U.S. and international news, and California refineries."
+  },
+  {
+   "title": "Brent contract change and spread",
+   "text": "The Brent row changed contract month. Wednesday's $87.03 was the final settlement of the expired February contract, and Thursday's $90.33 is for March. Against the page's Wednesday row Brent is up $3.30 or 3.8%, but news reports give the like-for-like March move as a rise of $6.01 or 7.1% from $84.32. WTI's discount to Brent was $9.46, narrower than the $10.67 in Wednesday's row but wider than the $7.96 between March Brent and WTI that day, so on a like-for-like basis Brent gained more than WTI. Compared with a week earlier, Brent is $0.47 (0.5%) and WTI $0.06 (0.1%) below the December 24 settlements."
+  },
+  {
+   "title": "U.S. news",
+   "text": "News reports attribute Thursday's rise to accounts that the U.S. president is weighing a new round of strikes on Iran, following a meeting with national security officials on December 30; no decision was announced. One report says the president told reporters on New Year's Eve that new strikes were not imminent, without ruling them out. That came after Thursday's settlement and is not reflected in any figure on the page. The rise reversed Wednesday's fall, which followed the EIA weekly report showing U.S. commercial crude stocks up 4.96 million barrels to 428.3 million barrels in the week ended December 25. A wire report says U.S. stocks fell and Treasury yields rose on Thursday as higher oil prices added to inflation concerns."
+  },
+  {
+   "title": "International news",
+   "text": "Reports describe continued attacks on shipping in the Strait of Hormuz, including a claim by Iran's Revolutionary Guard that up to seven vessels were set on fire there on December 30 and 31. Iran's foreign minister said the country was prepared for a renewed conflict and warned that another attack would threaten the wider region; talks between Tehran and Washington remain stalled. Reports also note that expectations of a global supply surplus in 2027 have been limiting gains. One report puts the gain for 2026 at about 47% for Brent and more than 41% for WTI, the largest annual rises since 2021."
+  },
+  {
+   "title": "California refineries",
+   "text": "A search of news reports found no new refinery outage, fire or closure announcement in California on December 31 or January 1. The most recent items found are older: a December 11 report that Valero planned flaring at its Wilmington refinery for nearly four weeks from December 12, and a December 18 brief that the same refinery reported unplanned flaring, with no cause or affected units given. A December 31 article citing the California Energy Commission's December assessment says seven gasoline-producing refineries are operating in the state, down from nine before October 2025, after the closure of the Phillips 66 Los Angeles and Valero Benicia refineries, and that no further closure has been announced. On the page's own figures, West Coast refinery utilization was 91.6% in the week ended December 25, down from 92.2% the week before."
   },
   {
    "title": "What to watch",
-   "text": "Friday, January 1, is the New Year's Day holiday and futures do not settle, so the next settlement will be for Monday, January 4. Nothing else on the page has updated since the previous note: the spot rows still end on Tuesday, December 29, with Los Angeles gasoline at 295.00 cts/gal and CARB diesel at 327.30 cts/gal, and the weekly EIA supply figures are still those for the week ended December 25. The spot rows therefore do not yet reflect Wednesday's fall or Thursday's rebound in crude. A news report says the U.S. president told reporters on New Year's Eve that new strikes on Iran were not imminent, without ruling them out; that came after Thursday's settlement and is not reflected in any figure on the page. The next weekly retail price survey is for January 4, and one report gives Wednesday, January 6, for the next weekly EIA inventory report. The settlements for December 18, 21, 22, 23, 30 and 31 remain to be confirmed against CME."
+   "text": "Friday, January 1, is the New Year's Day holiday and futures do not settle, so the next settlement will be for Monday, January 4. Nothing else on the page has updated since the previous note: the spot rows still end on Tuesday, December 29, with Los Angeles gasoline at 295.00 cts/gal and CARB diesel at 327.30 cts/gal, and the weekly EIA supply figures are still those for the week ended December 25. The spot rows therefore do not yet reflect Wednesday's fall or Thursday's rebound in crude. The next weekly retail price survey is for January 4, and one report gives Wednesday, January 6, for the next weekly EIA inventory report. The settlements for December 18, 21, 22, 23, 30 and 31 remain to be confirmed against CME."
   }
  ],
  "sources": [
@@ -36,6 +52,22 @@
   {
    "title": "The Rio Times: US Oil Jumps 5.9% to US$80.87 a Barrel on Iran Fears (WTI settlement, date of next weekly inventory report)",
    "url": "https://www.riotimesonline.com/oil-markets-latam-thursday-december-31-2026/"
+  },
+  {
+   "title": "Energy News Beat: California Is Down to Seven Gasoline Refineries, December 31 (California Energy Commission December assessment, refinery count and closures)",
+   "url": "https://theenergynewsbeat.substack.com/p/california-is-down-to-seven-gasoline"
+  },
+  {
+   "title": "Quantum Commodity Intelligence: Valero plans flaring at California refinery through early 2027, December 11 (headline and summary only)",
+   "url": "https://www.qcintel.com/article/valero-plans-flaring-at-california-refinery-through-early-2027-79387.html"
+  },
+  {
+   "title": "Squawk News: Valero Reports Unplanned Flaring At Ultramar, Wilmington, CA Refinery, December 18",
+   "url": "https://squawknews.com/news/1098605-brief-valero-reports-unplanned-flaring-at-ultramar-wilmington-ca-refinery"
+  },
+  {
+   "title": "EIA: Weekly Petroleum Status Report (week ended December 25)",
+   "url": "https://www.eia.gov/petroleum/supply/weekly/"
   }
  ],
  "written": "2027-01-01",
