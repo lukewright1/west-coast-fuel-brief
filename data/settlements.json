@@ -124,15 +124,15 @@
   },
   {
    "date": "2026-12-30",
-   "brent": 87.03,
+   "brent": 89.37,
    "wti": 76.36,
-   "source": "unverified"
+   "source": "cme"
   },
   {
    "date": "2026-12-31",
-   "brent": 90.33,
+   "brent": 89.37,
    "wti": 80.87,
-   "source": "unverified"
+   "source": "cme"
   }
  ]
 }
